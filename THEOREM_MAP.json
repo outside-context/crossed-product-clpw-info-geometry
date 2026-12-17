@@ -1,0 +1,246 @@
+{
+  "bundle": "crossed-product-clpw-info-geometry-v4",
+  "title": "Exact Spectral Transfer Kernels and an Intrinsic Entropy-Precision Frontier in Modular Crossed-Product Observer Algebras",
+  "author": "Whetstone Math",
+  "lean_package": "CLPWInfoGeom",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "lean_theorem_count": 65,
+  "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+  "entries": [
+    {
+      "paper_ref": "Lemma 2.1",
+      "label": "lem:lp_lq_transfer",
+      "title": "Extended Lp-Lq Trace-Transfer and Polarized Spectral Identity",
+      "proof_status": "analytic_operator_algebra",
+      "verify_suite": null,
+      "lean_declarations": []
+    },
+    {
+      "paper_ref": "Lemma 2.2",
+      "label": "lem:cutoff_recovery",
+      "title": "Cutoff Recovery for Extended Relative Entropy",
+      "proof_status": "analytic_operator_algebra",
+      "verify_suite": null,
+      "lean_declarations": []
+    },
+    {
+      "paper_ref": "Proposition 2.3",
+      "label": "prop:TD_complete",
+      "title": "Completeness, Density, and Dual Operator L_D on (T_D, Q_D^{1/2})",
+      "proof_status": "analytic_operator_algebra",
+      "verify_suite": null,
+      "lean_declarations": []
+    },
+    {
+      "paper_ref": "Theorem 2.4",
+      "label": "thm:nondom_limit",
+      "title": "Weak-Liminf and Strong-BKM Second-Order Entropy Limit",
+      "proof_status": "analytic_operator_algebra",
+      "verify_suite": "suite7_unbounded_tanh_and_unitary",
+      "lean_declarations": []
+    },
+    {
+      "paper_ref": "Theorem 3.1",
+      "label": "thm:factorized_hessian",
+      "title": "Factorized Crossed-Product Hessian, Cubic Remainder, and Tracial Entropy Chain Rule",
+      "proof_status": "analytic_operator_algebra_with_lean_scalar_core",
+      "verify_suite": "suite1_equilibrium_ordering_and_frechet, suite3_direct_fiber_taylor_and_tracial",
+      "lean_declarations": [
+        "CLPWInfoGeom.FiniteDichotomy.geomMean_lt_logMean",
+        "CLPWInfoGeom.FiniteDichotomy.logMean_lt_arithMean",
+        "CLPWInfoGeom.FiniteDichotomy.arithMean_lt_max",
+        "CLPWInfoGeom.FiniteDichotomy.logMean_lt_max",
+        "CLPWInfoGeom.FiniteDichotomy.wExp_properties",
+        "CLPWInfoGeom.FiniteDichotomy.harmonic_concavity_bound"
+      ]
+    },
+    {
+      "paper_ref": "Proposition 3.2",
+      "label": "prop:petz_and_deficit",
+      "title": "Equilibrium Ordering, Exact Harmonic-Divergence Deficit, and Mean-Energy Floor",
+      "proof_status": "analytic_operator_algebra_with_lean_scalar_and_measure_core",
+      "verify_suite": "suite1_equilibrium_ordering_and_frechet, suite2_lattice_rindler_spectral, suite6_clpw_entropy_frontier",
+      "lean_declarations": [
+        "CLPWInfoGeom.FiniteDichotomy.kernel_strict_hierarchy",
+        "CLPWInfoGeom.FiniteDichotomy.kernel_hierarchy_le",
+        "CLPWInfoGeom.FiniteDichotomy.ratio_eq_to_bkm_formula",
+        "CLPWInfoGeom.FiniteDichotomy.suppressionFactor_strictAntiOn",
+        "CLPWInfoGeom.FiniteDichotomy.equilibrium_hessian_le_sld_le_bkm",
+        "CLPWInfoGeom.FiniteDichotomy.equilibrium_hessian_lt_sld_lt_bkm_strict",
+        "CLPWInfoGeom.FiniteDichotomy.equilibrium_hessian_eq_bkm_iff",
+        "CLPWInfoGeom.FiniteDichotomy.spectral_hierarchy_all_s",
+        "CLPWInfoGeom.FiniteDichotomy.harmonic_deficit_and_hellinger_bound",
+        "CLPWInfoGeom.SpectralTransfer.cOmega_pos_of_ne_zero",
+        "CLPWInfoGeom.SpectralTransfer.cOmega_le_sq_div_four",
+        "CLPWInfoGeom.SpectralTransfer.K_pointwise_strict",
+        "CLPWInfoGeom.SpectralTransfer.K_pointwise_le",
+        "CLPWInfoGeom.SpectralTransfer.integrable_kernels_of_kms_finite",
+        "CLPWInfoGeom.SpectralTransfer.spectral_measure_domination",
+        "CLPWInfoGeom.SpectralTransfer.spectral_measure_strict_domination",
+        "CLPWInfoGeom.SpectralTransfer.spectral_measure_eq_bkm_iff_centralizer",
+        "CLPWInfoGeom.SpectralTransfer.spectral_measure_deficit_lower_bound",
+        "CLPWInfoGeom.SpectralTransfer.spectral_measure_cutoff_deficit_bound",
+        "CLPWInfoGeom.SpectralTransfer.cutoff_constant_pos",
+        "CLPWInfoGeom.SpectralTransfer.spectral_measure_minimax_balance"
+      ]
+    },
+    {
+      "paper_ref": "Remark 3.3",
+      "label": "rem:dpi_interpretation",
+      "title": "Interpretation of H_{P_eq}(y) < g_SLD(y)",
+      "proof_status": "remark",
+      "verify_suite": null,
+      "lean_declarations": []
+    },
+    {
+      "paper_ref": "Theorem 4.1",
+      "label": "thm:correlated_3x3",
+      "title": "Unitary L2-Implementation and Correlated 3x3 Block Hessian",
+      "proof_status": "analytic_operator_algebra_with_lean_scalar_core",
+      "verify_suite": "suite4_correlated_3x3_and_cloaking",
+      "lean_declarations": [
+        "CLPWInfoGeom.CorrelatedBridge.schur_complement_minimization",
+        "CLPWInfoGeom.CorrelatedBridge.schur_complement_strict_lt_iff",
+        "CLPWInfoGeom.CorrelatedBridge.block_3x3_clock_decoupling"
+      ]
+    },
+    {
+      "paper_ref": "Proposition 4.2",
+      "label": "prop:commutant_cloaking",
+      "title": "Kinematical-Marginal Indeterminacy via Commutant Unitaries",
+      "proof_status": "analytic_operator_algebra",
+      "verify_suite": "suite4_correlated_3x3_and_cloaking",
+      "lean_declarations": []
+    },
+    {
+      "paper_ref": "Theorem 4.3",
+      "label": "thm:optimal_recovery",
+      "title": "Araki-Gibbs Dual Kernel and Exact Minimum-BKM Tangent Lifting",
+      "proof_status": "analytic_operator_algebra_with_lean_scalar_and_measure_core",
+      "verify_suite": "suite5_optimal_recovery_and_bandwidth",
+      "lean_declarations": [
+        "CLPWInfoGeom.CorrelatedBridge.young_chernoff_lower_bound",
+        "CLPWInfoGeom.CorrelatedBridge.young_chernoff_upper_bound",
+        "CLPWInfoGeom.CorrelatedBridge.K_eq_opt_ordering_chain",
+        "CLPWInfoGeom.CorrelatedBridge.K_eq_duality_product_and_kms",
+        "CLPWInfoGeom.CorrelatedBridge.Bhat_pos_and_lt_quarter",
+        "CLPWInfoGeom.CorrelatedBridge.entanglement_bandwidth_obstruction_pointwise",
+        "CLPWInfoGeom.CorrelatedBridge.measure_ratio_deficit_ge_harmonic",
+        "CLPWInfoGeom.CorrelatedBridge.measure_opt_minimax_balance"
+      ]
+    },
+    {
+      "paper_ref": "Remark 4.4",
+      "label": "rem:factorized_infeasible",
+      "title": "Infeasibility of Factorized Tangents for the Dressed-Response Constraint",
+      "proof_status": "remark",
+      "verify_suite": "suite5_optimal_recovery_and_bandwidth",
+      "lean_declarations": []
+    },
+    {
+      "paper_ref": "Theorem 5.1",
+      "label": "thm:clpw_pythagorean_pinning",
+      "title": "Pythagorean Decomposition, Lambert Energy Ceiling, and Near-Empty-de Sitter Ceiling",
+      "proof_status": "analytic_with_lean_measure_and_scalar_core",
+      "verify_suite": "suite6_clpw_entropy_frontier",
+      "lean_declarations": [
+        "CLPWInfoGeom.CLPWFrontier.kl_gibbs_nonneg",
+        "CLPWInfoGeom.CLPWFrontier.phi_nonneg_and_strictMonoOn",
+        "CLPWInfoGeom.CLPWFrontier.clpw_auto_finite_energy_and_linear_bound",
+        "CLPWInfoGeom.CLPWFrontier.clpw_deficit_ge_phi_mean",
+        "CLPWInfoGeom.CLPWFrontier.elem_lambert_energy_ceiling",
+        "CLPWInfoGeom.CLPWFrontier.binary_kl_pinsker",
+        "CLPWInfoGeom.CLPWFrontier.clpw_tail_pinning_scalar",
+        "CLPWInfoGeom.CLPWFrontier.clpw_tail_pinning_measure",
+        "CLPWInfoGeom.CLPWFrontier.clpw_near_ds_pinsker_pinning"
+      ]
+    },
+    {
+      "paper_ref": "Remark 5.2",
+      "label": "rem:mixed_zero_deficit",
+      "title": "Mixed-Clock Dephasing at Zero Tracial Entropy Deficit",
+      "proof_status": "remark",
+      "verify_suite": null,
+      "lean_declarations": []
+    },
+    {
+      "paper_ref": "Theorem 5.3",
+      "label": "thm:clpw_frontier",
+      "title": "Intrinsic CLPW Entropy-Precision Frontier Bounds",
+      "proof_status": "analytic_with_lean_measure_and_scalar_core",
+      "verify_suite": "suite6_clpw_entropy_frontier",
+      "lean_declarations": [
+        "CLPWInfoGeom.CLPWFrontier.clpw_frontier_fixed_budget",
+        "CLPWInfoGeom.CLPWFrontier.clpw_frontier_target_precision_log_shift",
+        "CLPWInfoGeom.CLPWFrontier.clpw_measure_frontier_integrated",
+        "CLPWInfoGeom.CLPWFrontier.clpw_constructive_log_shift_upper",
+        "CLPWInfoGeom.CorrelatedBridge.gamma3_unconditional_ratio_bound"
+      ]
+    },
+    {
+      "paper_ref": "Proposition 5.4",
+      "label": "prop:airy_optimizer",
+      "title": "Smooth Fixed-Shape Dilation Optimizer: Dirichlet Airy Ground State",
+      "proof_status": "analytic_pratt_dct_and_schrodinger_virial",
+      "verify_suite": "suite6_clpw_entropy_frontier",
+      "lean_declarations": []
+    },
+    {
+      "paper_ref": "Corollary 5.5",
+      "label": "cor:integrated_vs_pointwise",
+      "title": "Integrated Factorized Asymptotics vs. Pointwise-to-Integrated Lifting Obstruction",
+      "proof_status": "analytic_dct_and_compact_support_counterexample",
+      "verify_suite": "suite6_clpw_entropy_frontier",
+      "lean_declarations": []
+    },
+    {
+      "paper_ref": "Theorem 5.6",
+      "label": "thm:sharp_unrestricted_airy",
+      "title": "Unrestricted Sharp High-Precision Leading Asymptotics",
+      "proof_status": "analytic_prokhorov_mollifier_fatou_and_mixture_with_lean_convexity_core",
+      "verify_suite": "suite6_clpw_entropy_frontier",
+      "lean_declarations": [
+        "CLPWInfoGeom.CLPWFrontier.fisher_density_jointly_convex",
+        "CLPWInfoGeom.CLPWFrontier.harmonic_divergence_jointly_convex",
+        "CLPWInfoGeom.CLPWFrontier.hellinger_sq_jointly_convex",
+        "CLPWInfoGeom.CLPWFrontier.chernoff_gap_jointly_convex",
+        "CLPWInfoGeom.CLPWFrontier.mixture_optimal_lifting_tail_bound"
+      ]
+    },
+    {
+      "paper_ref": "Remark 5.7",
+      "label": "rem:4d_diamond",
+      "title": "External Horizon-Entropy Balance and Quantum-Clock Scaling Literature",
+      "proof_status": "remark",
+      "verify_suite": "suite6_clpw_entropy_frontier",
+      "lean_declarations": []
+    },
+    {
+      "paper_ref": "Theorem 6.1",
+      "label": "thm:unbounded_completion",
+      "title": "Affiliated Unbounded Observables, Inside-H Completion, and Exact tanh Limit",
+      "proof_status": "analytic_operator_algebra_with_lean_scalar_and_measure_core",
+      "verify_suite": "suite7_unbounded_tanh_and_unitary",
+      "lean_declarations": [
+        "CLPWInfoGeom.CorrelatedBridge.abs_pow_mul_K_BKM_le",
+        "CLPWInfoGeom.CorrelatedBridge.bkm_moment_integrable_of_kms",
+        "CLPWInfoGeom.CorrelatedBridge.bkm_closure_contraction",
+        "CLPWInfoGeom.CorrelatedBridge.tanh_abs_le_abs",
+        "CLPWInfoGeom.CorrelatedBridge.tanh_sub_id_abs_le_sq",
+        "CLPWInfoGeom.CorrelatedBridge.hessian_sandwich_limit",
+        "CLPWInfoGeom.CorrelatedBridge.scalar_chi2_bkm_bound"
+      ]
+    },
+    {
+      "paper_ref": "Theorem 6.2",
+      "label": "thm:unitary_obstruction",
+      "title": "Unitary Modular Tangents and the Block-Triple Strictness Obstruction",
+      "proof_status": "analytic_operator_algebra_with_lean_scalar_core",
+      "verify_suite": "suite7_unbounded_tanh_and_unitary",
+      "lean_declarations": [
+        "CLPWInfoGeom.CorrelatedBridge.unitary_bkm_kernel_identity"
+      ]
+    }
+  ]
+}

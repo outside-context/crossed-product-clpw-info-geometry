@@ -1,0 +1,49 @@
+{
+  "bundle_name": "crossed-product-clpw-info-geometry-v4",
+  "version": "2.3.0",
+  "date": "2026-12",
+  "title": "Exact Spectral Transfer Kernels and an Intrinsic Entropy-Precision Frontier in Modular Crossed-Product Observer Algebras",
+  "author": "Whetstone Math",
+  "contact": "whetstone@outside-context.dev",
+  "manuscript": {
+    "tex": "paper/main.tex",
+    "pdf": "paper/main.pdf",
+    "pages": 47,
+    "latex_warnings": 0,
+    "hbox_warnings": 0,
+    "figures": [
+      "paper/figs/fig1_kernel_bracket_and_near_ds.pdf",
+      "paper/figs/fig2_correlated_and_optimal.pdf",
+      "paper/figs/fig3_clpw_entropy_frontier.pdf",
+      "paper/figs/fig4_nondominated_tanh_unitary.pdf"
+    ]
+  },
+  "formal_verification": {
+    "package": "CLPWInfoGeom",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "modules": [
+      "CLPWInfoGeom.FiniteHierarchy",
+      "CLPWInfoGeom.MeasureTransfer",
+      "CLPWInfoGeom.CorrelatedDuality",
+      "CLPWInfoGeom.CLPWEntropyFrontier",
+      "CLPWInfoGeom.UnboundedClosure",
+      "CLPWInfoGeom.AxiomAudit"
+    ],
+    "theorem_count": 65,
+    "sorry_count": 0,
+    "native_decide_count": 0,
+    "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "scope": "Scalar, finite-sum, and Mathlib MeasureTheory.Measure Bochner-integral inequalities; operator-algebraic theorems are proved analytically in paper/main.tex."
+  },
+  "numerical_verification": {
+    "script": "verify.py",
+    "results": "verify_results.json",
+    "negative_tests": "test_verify_negative.py",
+    "figure_script": "make_figs.py",
+    "suites_passed": 7,
+    "negative_tests_passed": 17,
+    "zero_bare_asserts": true,
+    "python_flags": "-B -O"
+  }
+}
