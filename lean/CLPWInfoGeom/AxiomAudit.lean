@@ -68,17 +68,17 @@ no unchecked reflection, and no custom axioms.
 -- CLPWEntropyFrontier (18 theorems)
 #print axioms CLPWInfoGeom.CLPWFrontier.kl_gibbs_nonneg
 #print axioms CLPWInfoGeom.CLPWFrontier.phi_nonneg_and_strictMonoOn
-#print axioms CLPWInfoGeom.CLPWFrontier.clpw_auto_finite_energy_and_linear_bound
-#print axioms CLPWInfoGeom.CLPWFrontier.clpw_deficit_ge_phi_mean
+#print axioms CLPWInfoGeom.CLPWFrontier.kl_gibbs_auto_finite_mean_bound
+#print axioms CLPWInfoGeom.CLPWFrontier.kl_gibbs_ge_phi_mean
 #print axioms CLPWInfoGeom.CLPWFrontier.elem_lambert_energy_ceiling
 #print axioms CLPWInfoGeom.CLPWFrontier.binary_kl_pinsker
-#print axioms CLPWInfoGeom.CLPWFrontier.clpw_tail_pinning_scalar
-#print axioms CLPWInfoGeom.CLPWFrontier.clpw_tail_pinning_measure
-#print axioms CLPWInfoGeom.CLPWFrontier.clpw_near_ds_pinsker_pinning
-#print axioms CLPWInfoGeom.CLPWFrontier.clpw_frontier_fixed_budget
-#print axioms CLPWInfoGeom.CLPWFrontier.clpw_frontier_target_precision_log_shift
-#print axioms CLPWInfoGeom.CLPWFrontier.clpw_measure_frontier_integrated
-#print axioms CLPWInfoGeom.CLPWFrontier.clpw_constructive_log_shift_upper
+#print axioms CLPWInfoGeom.CLPWFrontier.logMean_tail_pinning_scalar
+#print axioms CLPWInfoGeom.CLPWFrontier.logMean_tail_pinning_measure
+#print axioms CLPWInfoGeom.CLPWFrontier.pinsker_tail_pinning_scalar
+#print axioms CLPWInfoGeom.CLPWFrontier.scalar_frontier_fixed_budget_ineq
+#print axioms CLPWInfoGeom.CLPWFrontier.scalar_frontier_target_log_shift_ineq
+#print axioms CLPWInfoGeom.CLPWFrontier.measure_frontier_integrated_ineq
+#print axioms CLPWInfoGeom.CLPWFrontier.scalar_constructive_log_shift_upper
 #print axioms CLPWInfoGeom.CLPWFrontier.fisher_density_jointly_convex
 #print axioms CLPWInfoGeom.CLPWFrontier.harmonic_divergence_jointly_convex
 #print axioms CLPWInfoGeom.CLPWFrontier.hellinger_sq_jointly_convex
@@ -143,17 +143,17 @@ open Lean in
     -- CLPWEntropyFrontier (18)
     `CLPWInfoGeom.CLPWFrontier.kl_gibbs_nonneg,
     `CLPWInfoGeom.CLPWFrontier.phi_nonneg_and_strictMonoOn,
-    `CLPWInfoGeom.CLPWFrontier.clpw_auto_finite_energy_and_linear_bound,
-    `CLPWInfoGeom.CLPWFrontier.clpw_deficit_ge_phi_mean,
+    `CLPWInfoGeom.CLPWFrontier.kl_gibbs_auto_finite_mean_bound,
+    `CLPWInfoGeom.CLPWFrontier.kl_gibbs_ge_phi_mean,
     `CLPWInfoGeom.CLPWFrontier.elem_lambert_energy_ceiling,
     `CLPWInfoGeom.CLPWFrontier.binary_kl_pinsker,
-    `CLPWInfoGeom.CLPWFrontier.clpw_tail_pinning_scalar,
-    `CLPWInfoGeom.CLPWFrontier.clpw_tail_pinning_measure,
-    `CLPWInfoGeom.CLPWFrontier.clpw_near_ds_pinsker_pinning,
-    `CLPWInfoGeom.CLPWFrontier.clpw_frontier_fixed_budget,
-    `CLPWInfoGeom.CLPWFrontier.clpw_frontier_target_precision_log_shift,
-    `CLPWInfoGeom.CLPWFrontier.clpw_measure_frontier_integrated,
-    `CLPWInfoGeom.CLPWFrontier.clpw_constructive_log_shift_upper,
+    `CLPWInfoGeom.CLPWFrontier.logMean_tail_pinning_scalar,
+    `CLPWInfoGeom.CLPWFrontier.logMean_tail_pinning_measure,
+    `CLPWInfoGeom.CLPWFrontier.pinsker_tail_pinning_scalar,
+    `CLPWInfoGeom.CLPWFrontier.scalar_frontier_fixed_budget_ineq,
+    `CLPWInfoGeom.CLPWFrontier.scalar_frontier_target_log_shift_ineq,
+    `CLPWInfoGeom.CLPWFrontier.measure_frontier_integrated_ineq,
+    `CLPWInfoGeom.CLPWFrontier.scalar_constructive_log_shift_upper,
     `CLPWInfoGeom.CLPWFrontier.fisher_density_jointly_convex,
     `CLPWInfoGeom.CLPWFrontier.harmonic_divergence_jointly_convex,
     `CLPWInfoGeom.CLPWFrontier.hellinger_sq_jointly_convex,

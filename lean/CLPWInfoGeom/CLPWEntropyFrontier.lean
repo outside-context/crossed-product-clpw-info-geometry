@@ -15,48 +15,46 @@ import CLPWInfoGeom.MeasureTransfer
 import CLPWInfoGeom.CorrelatedDuality
 
 /-!
-# Intrinsic CLPW Generalized-Entropy-Deficit Frontier in Type III₁ → II₁ Observer Algebras
+# Scalar and Measure-Theoretic Inequalities Underlying the Entropy-Deficit Frontier
 
-This module formalizes the scalar and `MeasureTheory.Measure` Bochner-integral theorems
-underlying the native Chandrasekaran–Longo–Penington–Witten (CLPW) generalized-entropy-deficit
-trade-off law, in which both the gravitational cost
-`ΔS(P) = S_max - S_τ(Φ₀) = D_KL(P ‖ P_eq) = ∫₀^∞ P(x) (ln P(x) + x) dx`
-(with empty de Sitter Gibbs clock `P_eq(x) = e^{-x} 1_{x≥0}`) and the second-order
-distinguishability departures `(ε_P, Δ_P^opt)` live intrinsically inside the finite observer
-algebra `M̂ = e₊(M ⋊_σ ℝ)e₊`, with no external horizon-size parameter `S_hor`.
+This module machine-checks auxiliary scalar, convexity, and `MeasureTheory.Measure`
+Bochner-integral inequalities used in Section 5 of the manuscript. All operator-algebraic
+constructions (Takesaki crossed products, Tomita--Takesaki modular theory, CLPW tracial
+entropy identification) and the unrestricted Prokhorov/mollification compactness proof
+are established analytically in `paper/main.tex`.
 
-## Main Theorems
+## Auxiliary Lemmas Checked Here
 
 1. **Gibbs Nonnegativity and Exponential-Projection Cost (`kl_gibbs_nonneg`,
    `phi_nonneg_and_strictMonoOn`):**
    Pointwise `p ln(p/q) - p + q ≥ 0` (`p ≥ 0, q > 0`), and `φ(E) := E - 1 - ln E ≥ 0` is
    strictly increasing on `[1, ∞)` with `φ(E) = 0 ↔ E = 1`.
-2. **Automatic Finite Energy & Measure-Theoretic Pythagorean Bound
-   (`clpw_auto_finite_energy_and_linear_bound`, `clpw_deficit_ge_phi_mean`):**
-   For any probability density `P ≥ 0` on `ℝ₊` with integrable CLPW entropy-deficit integrand
+2. **Automatic Finite Mean & Measure-Theoretic Pythagorean Bound
+   (`kl_gibbs_auto_finite_mean_bound`, `kl_gibbs_ge_phi_mean`):**
+   For any probability density `P ≥ 0` on `ℝ₊` with integrable KL integrand
    `x ↦ P(x) (ln P(x) + x)`:
    - `x ↦ x P(x)` is automatically integrable on `[0, ∞)`, with `t E_C ≤ ΔS(P) - ln(1 - t)`
-     for every `t ∈ (0, 1)` (in particular `E_C ≤ 2 (ΔS(P) + ln 2)`), and
+     for every `t ∈ (0, 1)`, and
    - `φ(E_C) = E_C - 1 - ln E_C ≤ ΔS(P)` whenever `E_C > 0`.
-3. **Sharp Three-Term Elementary Lambert-W₋₁ Energy Ceiling (`elem_lambert_energy_ceiling`):**
+3. **Three-Term Elementary Lambert-W₋₁ Upper Bound (`elem_lambert_energy_ceiling`):**
    Setting `E_*(Δ) := 1 + Δ + ln(1 + Δ + √(2Δ))`, we prove `φ(E_*(Δ)) ≥ Δ` for all `Δ ≥ 0`,
-   hence `φ(E) ≤ Δ → E ≤ E_*(Δ)` for all `E > 0, Δ ≥ 0` (exact at `Δ = 0` and asymptotically
-   exact to `o(1)` as `Δ → ∞`).
-4. **Exact Near-Empty-de Sitter Kernel Pinning (`binary_kl_pinsker`, `clpw_tail_pinning_scalar`,
-   `clpw_tail_pinning_measure`, `clpw_near_ds_pinsker_pinning`):**
+   hence `φ(E) ≤ Δ → E ≤ E_*(Δ)` for all `E > 0, Δ ≥ 0`.
+4. **Near-Equilibrium Tail-Probability Pinning (`binary_kl_pinsker`, `logMean_tail_pinning_scalar`,
+   `logMean_tail_pinning_measure`, `pinsker_tail_pinning_scalar`):**
    For every probability density `P` on `[0, ∞)` and `s > 0`:
    `K_P(s) ≤ K̃_P(s) ≤ (e^{-s} + ∫_s^∞ P(u) du) / 2`,
-   together with the exact binary Pinsker bound `2(p - q)² ≤ d_KL(p ‖ q)` (`p, q ∈ (0, 1)`),
-   pinning `K_P(s) / e^{-s} ≤ K̃_P(s) / e^{-s} ≤ 1 + e^s √(ΔS / 8)`.
-5. **Universal Non-Asymptotic CLPW Entropy-Deficit Frontier (`clpw_frontier_fixed_budget`,
-   `clpw_frontier_target_precision_log_shift`, `clpw_measure_frontier_integrated`,
-   `clpw_constructive_log_shift_upper`):**
-   Universal lower bounds at fixed `ΔS ≤ Δ` and target departure `≤ ε` (with the exact
-   `- (1/2) ln(1/ε)` subleading logarithmic shift), integrated over arbitrary KMS-finite
-   modular spectral measures `μ` on `ℝ`, paired with the matching constructive upper-envelope
-   scaling for Gamma-3 and compact `sin²` clocks.
+   together with the binary Pinsker bound `2(p - q)² ≤ d_KL(p ‖ q)` (`p, q ∈ (0, 1)`).
+5. **Scalar and KMS-Measure Frontier Inequalities (`scalar_frontier_fixed_budget_ineq`,
+   `scalar_frontier_target_log_shift_ineq`, `measure_frontier_integrated_ineq`,
+   `scalar_constructive_log_shift_upper`):**
+   Algebraic composition of `φ(E_C) ≤ Δ` with inverse-square departure hypotheses,
+   integrated over KMS-finite measures `μ` on `ℝ`, plus the scalar constructive upper-envelope
+   algebra.
+6. **Pointwise Joint Convexity & Mixture Tail Majorant (`fisher_density_jointly_convex`,
+   `harmonic_divergence_jointly_convex`, `hellinger_sq_jointly_convex`,
+   `chernoff_gap_jointly_convex`, `mixture_optimal_lifting_tail_bound`).**
 
-All proofs are kernel-checked in Lean 4.36.0 strictly in `[propext, Classical.choice, Quot.sound]`.
+All proofs depend strictly on `[propext, Classical.choice, Quot.sound]`.
 -/
 
 namespace CLPWInfoGeom.CLPWFrontier
@@ -210,7 +208,7 @@ entropy-deficit integrand `x ↦ P(x) (ln P(x) + x)` on `[0, ∞)`:
    finite-mean hypothesis is required!), and
 2. `t * ∫₀^∞ x P(x) dx ≤ ∫₀^∞ P(x) (ln P(x) + x) dx - ln(1 - t)`.
 In particular (`t = 1/2`), `E_C(P) ≤ 2 (ΔS(P) + ln 2) < ∞`. -/
-theorem clpw_auto_finite_energy_and_linear_bound
+theorem kl_gibbs_auto_finite_mean_bound
     {P : ℝ → ℝ}
     (hP_meas : AEStronglyMeasurable P (volume.restrict (Ici (0 : ℝ))))
     (hP_nn : ∀ x ∈ Ici (0 : ℝ), 0 ≤ P x)
@@ -293,7 +291,7 @@ theorem clpw_auto_finite_energy_and_linear_bound
 For any probability density `P` on `[0, ∞)` with integrable CLPW entropy-deficit integrand
 and positive mean clock energy `E_C = ∫₀^∞ x P(x) dx > 0`,
 `E_C - 1 - ln E_C ≤ ΔS(P) = ∫₀^∞ P(x) (ln P(x) + x) dx`. -/
-theorem clpw_deficit_ge_phi_mean
+theorem kl_gibbs_ge_phi_mean
     {P : ℝ → ℝ}
     (hP_nn : ∀ x ∈ Ici (0 : ℝ), 0 ≤ P x)
     (hP_int : IntegrableOn P (Ici 0) volume)
@@ -548,7 +546,7 @@ theorem binary_kl_pinsker {p q : ℝ} (hp0 : 0 < p) (hp1 : p < 1) (hq0 : 0 < q) 
 /-- **Pointwise Transfer-Kernel Chain (`ab / L(a,b) ≤ L(a,b) ≤ (a + b) / 2`):**
 For all `a, b ≥ 0`, the factorized density `Φ(a,b) = ab / L(a,b)` is bounded by `L(a,b)`,
 which in turn is bounded by `(a + b) / 2`, with equality throughout when `a = b`. -/
-theorem clpw_tail_pinning_scalar {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
+theorem logMean_tail_pinning_scalar {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) :
     0 ≤ transferDensity a b ∧
     transferDensity a b ≤ logMeanExt a b ∧
     logMeanExt a b ≤ (a + b) / 2 ∧
@@ -598,7 +596,7 @@ For any nonnegative Borel probability density `P` on `[0, ∞)` (zero-extended o
 every `s > 0` obeys the exact chain
 `K_P(s) ≤ K̃_P(s) ≤ (e^{-s} + ∫_s^∞ P(u) du) / 2`,
 where equality holds throughout at the empty de Sitter Gibbs clock `P_eq(x) = e^{-x} 1_{x≥0}`. -/
-theorem clpw_tail_pinning_measure
+theorem logMean_tail_pinning_measure
     {P : ℝ → ℝ} {s : ℝ} (hs : 0 < s)
     (hP_nn : ∀ x ∈ Ici (0 : ℝ), 0 ≤ P x)
     (hP_int : IntegrableOn P (Ici 0) volume)
@@ -638,7 +636,7 @@ theorem clpw_tail_pinning_measure
     filter_upwards [ae_restrict_mem measurableSet_Ici] with v hv
     have hpv := hP_nn v hv
     have hpvs := hP_nn (v + s) (Set.mem_Ici.mpr (by linarith [Set.mem_Ici.mp hv]))
-    have hsc := clpw_tail_pinning_scalar hpv (mul_nonneg (Real.exp_pos s).le hpvs)
+    have hsc := logMean_tail_pinning_scalar hpv (mul_nonneg (Real.exp_pos s).le hpvs)
     rw [Real.norm_of_nonneg (le_trans hsc.1 hsc.2.1)]
     exact hsc.2.2.1
   have hKP_int : IntegrableOn (fun v => transferDensity (P v) (Real.exp s * P (v + s))) (Ici 0) volume := by
@@ -646,7 +644,7 @@ theorem clpw_tail_pinning_measure
     filter_upwards [ae_restrict_mem measurableSet_Ici] with v hv
     have hpv := hP_nn v hv
     have hpvs := hP_nn (v + s) (Set.mem_Ici.mpr (by linarith [Set.mem_Ici.mp hv]))
-    have hsc := clpw_tail_pinning_scalar hpv (mul_nonneg (Real.exp_pos s).le hpvs)
+    have hsc := logMean_tail_pinning_scalar hpv (mul_nonneg (Real.exp_pos s).le hpvs)
     rw [Real.norm_of_nonneg hsc.1]
     exact hsc.2.1
   have h1 : ∫ v in Ici (0 : ℝ), transferDensity (P v) (Real.exp s * P (v + s)) ≤
@@ -655,14 +653,14 @@ theorem clpw_tail_pinning_measure
     filter_upwards [ae_restrict_mem measurableSet_Ici] with v hv
     have hpv := hP_nn v hv
     have hpvs := hP_nn (v + s) (Set.mem_Ici.mpr (by linarith [Set.mem_Ici.mp hv]))
-    exact (clpw_tail_pinning_scalar hpv (mul_nonneg (Real.exp_pos s).le hpvs)).2.1
+    exact (logMean_tail_pinning_scalar hpv (mul_nonneg (Real.exp_pos s).le hpvs)).2.1
   have h2 : ∫ v in Ici (0 : ℝ), logMeanExt (P v) (Real.exp s * P (v + s)) ≤
       ∫ v in Ici (0 : ℝ), (P v + Real.exp s * P (v + s)) / 2 := by
     apply MeasureTheory.integral_mono_ae hKt_int hmaj_int
     filter_upwards [ae_restrict_mem measurableSet_Ici] with v hv
     have hpv := hP_nn v hv
     have hpvs := hP_nn (v + s) (Set.mem_Ici.mpr (by linarith [Set.mem_Ici.mp hv]))
-    exact (clpw_tail_pinning_scalar hpv (mul_nonneg (Real.exp_pos s).le hpvs)).2.2.1
+    exact (logMean_tail_pinning_scalar hpv (mul_nonneg (Real.exp_pos s).le hpvs)).2.2.1
   have hmaj_eval : ∫ v in Ici (0 : ℝ), (P v + Real.exp s * P (v + s)) / 2 =
       (1 + Real.exp s * ∫ u in Ici s, P u) / 2 := by
     rw [MeasureTheory.integral_div,
@@ -684,7 +682,7 @@ theorem clpw_tail_pinning_measure
 /-- **Near-Empty-de Sitter Pinsker Pinning Bound:**
 Given `p_s ∈ (0, 1)` with binary KL `d_KL(p_s ‖ e^{-s}) ≤ ΔS` (`s > 0`, `ΔS ≥ 0`),
 `(e^{-s} + p_s) / (2 e^{-s}) ≤ 1 + e^s * √(ΔS / 8)`. -/
-theorem clpw_near_ds_pinsker_pinning {s p_s ΔS : ℝ}
+theorem pinsker_tail_pinning_scalar {s p_s ΔS : ℝ}
     (hs : 0 < s) (hp0 : 0 < p_s) (hp1 : p_s < 1) (hΔS : 0 ≤ ΔS)
     (hkl : binaryKL p_s (Real.exp (-s)) ≤ ΔS) :
     (Real.exp (-s) + p_s) / (2 * Real.exp (-s)) ≤ 1 + Real.exp s * Real.sqrt (ΔS / 8) := by
@@ -717,7 +715,7 @@ theorem clpw_near_ds_pinsker_pinning {s p_s ΔS : ℝ}
 For any clock with `φ(E_C) ≤ Δ` (`E_C > 0`, `Δ ≥ 0`), any constant `C > 0`, cutoff `Λ ≥ 0`,
 and departure `dep` satisfying `C / (E_C + Λ / 2)² ≤ dep`,
 `C / (E_*(Δ) + Λ / 2)² ≤ dep`. -/
-theorem clpw_frontier_fixed_budget {Δ E_C C Λ dep : ℝ}
+theorem scalar_frontier_fixed_budget_ineq {Δ E_C C Λ dep : ℝ}
     (hΔ : 0 ≤ Δ) (hEC : 0 < E_C) (hC : 0 < C) (hΛ : 0 ≤ Λ)
     (hphi : phi E_C ≤ Δ)
     (hdep : C / (E_C + Λ / 2) ^ 2 ≤ dep) :
@@ -737,7 +735,7 @@ fractional departure `dep ≤ ε` (`0 < ε`) while obeying `C / (E_C + Λ / 2)²
 1. `φ(√(C / ε) - Λ / 2) ≤ ΔS`, and
 2. Explicitly isolating the leading `ε^{-1/2}` and universal subleading `- (1/2) ln(1/ε)` terms:
    `√(C / ε) - (1 / 2) * ln(1 / ε) - (1 + Λ / 2 + ln(√C)) ≤ ΔS`. -/
-theorem clpw_frontier_target_precision_log_shift {ΔS E_C C Λ dep ε : ℝ}
+theorem scalar_frontier_target_log_shift_ineq {ΔS E_C C Λ dep ε : ℝ}
     (hEC : 0 < E_C) (hC : 0 < C) (hΛ : 0 ≤ Λ) (hε : 0 < ε)
     (hphi : phi E_C ≤ ΔS)
     (hdep : C / (E_C + Λ / 2) ^ 2 ≤ dep)
@@ -789,7 +787,7 @@ any clock with `φ(E_C) ≤ Δ` (`E_C > 0, Δ ≥ 0`), and any measurable factor
 - Factorized: `C_Λ / (E_*(Δ) + Λ / 2)² ≤ 1 - H_P / g_BKM`,
 - Entangled optimal recovery: `B_Λ^opt / (E_*(Δ) + Λ / 2)² ≤ 1 - g_BKM / H_opt`,
 with strictly positive constants `C_Λ, B_Λ^opt > 0`. -/
-theorem clpw_measure_frontier_integrated
+theorem measure_frontier_integrated_ineq
     {μ : Measure ℝ} [IsFiniteMeasure μ]
     (hkms : Integrable (fun s => Real.exp (-s)) μ)
     {Λ : ℝ} (hΛ : 0 < Λ) (hsupp : μ (Icc (-Λ) Λ \ {0}) ≠ 0)
@@ -878,7 +876,7 @@ theorem clpw_measure_frontier_integrated
         1 - (∫ s, K_P s ∂μ) / (∫ s, CLPWInfoGeom.SpectralTransfer.K_BKM s ∂μ) := by
       field_simp [ne_of_gt hgBKM_pos]
     linarith
-  have hfac_clpw := clpw_frontier_fixed_budget hΔ hEC hC_div_pos (le_of_lt hΛ) hphi hfac_norm
+  have hfac_clpw := scalar_frontier_fixed_budget_ineq hΔ hEC hC_div_pos (le_of_lt hΛ) hphi hfac_norm
   -- Optimal-recovery part (reusing CorrelatedBridge.measure_ratio_deficit_ge_harmonic)
   have hgBKM2_eq : (∫ s, CLPWInfoGeom.CorrelatedBridge.K_BKM s ∂μ) =
       (∫ s, CLPWInfoGeom.SpectralTransfer.K_BKM s ∂μ) := by
@@ -1038,7 +1036,7 @@ theorem clpw_measure_frontier_integrated
         CLPWInfoGeom.CorrelatedBridge.K_BKM s * CLPWInfoGeom.CorrelatedBridge.bOmega s ∂μ) /
         (∫ s, CLPWInfoGeom.CorrelatedBridge.K_BKM s ∂μ)) / (E_C + Λ / 2) ^ 2 := by ring
     linarith [hopt_harm]
-  have hopt_clpw := clpw_frontier_fixed_budget hΔ hEC hB_pos (le_of_lt hΛ) hphi hopt_norm
+  have hopt_clpw := scalar_frontier_fixed_budget_ineq hΔ hEC hB_pos (le_of_lt hΛ) hphi hopt_norm
   exact ⟨hC_div_pos, hfac_clpw, hB_pos, hopt_clpw⟩
 
 /-- **Constructive Matching Upper Envelope (`A / √ε - (1/2) ln(1/ε) + c_fam`):**
@@ -1047,7 +1045,7 @@ and departure bound `dep(T) ≤ D_0 / T²` (such as Gamma-3 with `κ = 3, c_fam 
 or compact `sin²` with `κ = 1/2, c_fam = 1 - 2 ln 2`) attains `dep(T) ≤ ε` at
 `T = √(D_0 / ε)` with exact entropy deficit
 `ΔS(T) = (κ √D_0) / √ε - (1 / 2) ln(1 / ε) + (c_fam - ln(κ √D_0))`. -/
-theorem clpw_constructive_log_shift_upper {κ D0 c_fam ε : ℝ}
+theorem scalar_constructive_log_shift_upper {κ D0 c_fam ε : ℝ}
     (hκ : 0 < κ) (hD0 : 0 < D0) (hε : 0 < ε) :
     let T := Real.sqrt (D0 / ε)
     let E_C := κ * T

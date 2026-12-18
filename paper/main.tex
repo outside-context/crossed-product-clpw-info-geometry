@@ -108,24 +108,30 @@ develop a non-asymptotic theory of second-order Araki relative-entropy informati
 on $\widehat{\cM}$ for arbitrary normal clock states, without boundedness, invertibility,
 smoothness, or finite-entropy hypotheses.
 
-A finite-energy clock acts as a spectral filter governing two distinct second-order problems
-around the intrinsic matter Bogoliubov--Kubo--Mori (BKM) metric: in the forward product lift,
+In Part~I, we show that a finite-energy clock acts as a spectral filter governing two
+\emph{distinct} second-order problems around the intrinsic matter Bogoliubov--Kubo--Mori (BKM)
+metric $g_{\mathrm{BKM}}$ (measuring relative-entropy curvature accuracy rather than
+operational SLD/Bures Cram\'er--Rao estimation error): in the forward product lift,
 factorized perturbations contract the observed Hessian strictly below $g_{\mathrm{BKM}}$ via
-an explicit transfer kernel $K_{\rho_C}(s)$, whereas in the reverse $\cE_+^*$-constrained
-problem, tangent-level minimum-BKM lifting over all tangents reproducing the dressed matter
-response pushes the minimal cost strictly above $g_{\mathrm{BKM}}$ to a dual kernel
-$K_P^{\mathrm{opt}}(s)$ with an exact feasibility criterion and matching inverse-square lower
-bounds in mean clock energy. Measuring clock cost natively inside $(\widehat{\cM},\tau)$ by
-the tracial entropy deficit $\Delta S = \EC - H(P)$ yields a genuinely KL-controlled sharp
-fixed-frequency $\sqrt{\Delta S}$ local ceiling near the tracial state, and solves the
-unrestricted high-precision variational problem asymptotically at leading order (where the
-leading term is mean-energy-driven): over \emph{all} normal clocks on $L^2(\R_+)$,
+an explicit transfer kernel $K_{\rho_C}(s)$, whereas in the separate reverse
+$\cE_+^*$-constrained problem, tangent-level minimum-BKM lifting over all tangents reproducing
+the dressed matter response pushes the minimal cost strictly above $g_{\mathrm{BKM}}$ to a
+dual kernel $K_P^{\mathrm{opt}}(s)$ with an exact feasibility criterion and matching
+inverse-square lower bounds in mean clock energy. In Part~II, we solve the unrestricted
+variational clock-optimization problem natively inside $(\widehat{\cM},\tau)$ using the
+tracial entropy deficit $\Delta S = \EC - H(P)$: this yields a genuinely KL-controlled sharp
+fixed-frequency $\sqrt{\Delta S}$ local ceiling near the tracial state and determines the
+exact unrestricted high-accuracy leading asymptotics over \emph{all} normal clocks on
+$L^2(\R_+)$,
 $\lim_{\varepsilon\downarrow 0}\sqrt{\varepsilon}\,\Delta S_{\min}^{\mathrm{prod}}(\varepsilon;y)=\sqrt{J_* A_y}$
 and $\lim_{\varepsilon\downarrow 0}\sqrt{\varepsilon}\,\Delta S_{\min}^{\mathrm{opt}}(\varepsilon;y)=\sqrt{J_* B_y}$,
-where $J_* = \frac{16}{27}|a_1|^3$ is the Dirichlet Airy constant. Supporting tools include a
-non-dominated strong-BKM second-order limit, an unbounded affiliated-observable extension, and
-a bounded unitary obstruction; the underlying scalar and measure-theoretic inequalities are
-machine-checked in Lean~4.
+where the leading $\varepsilon^{-1/2}$ term is mean-energy-driven and inherits the classical
+half-line Dirichlet Airy constant $J_* = \frac{16}{27}|a_1|^3$. Supporting technical tools
+include a non-dominated strong-BKM second-order limit, an unbounded affiliated-observable
+extension, and a bounded unitary obstruction. A companion Lean~4 package machine-checks
+auxiliary scalar, convexity, and Bochner-integral inequalities; all operator-algebraic
+crossed-product, Tomita--Takesaki, and variational compactness proofs are established
+analytically in the text.
 \end{abstract}
 
 \tableofcontents
@@ -165,7 +171,16 @@ Bogoliubov--Kubo--Mori (BKM) quantum Fisher metric
 \end{equation}
 which is dual in holography and semiclassical gravity to gravitational canonical
 energy~\cite{HollandsWald2013,LashkariVanRaamsdonk2016} and governs local modular susceptibility
-in QFT~\cite{Chatterjee2026}. Physically, a disturbance that shifts the matter modular energy
+in QFT~\cite{Chatterjee2026}. Throughout this paper, ``precision'' or ``accuracy'' refers
+strictly to fractional proximity to this BKM relative-entropy curvature $g_{\mathrm{BKM}}(y)$,
+rather than operational parameter-estimation precision in the quantum Cram\'er--Rao sense: on
+arbitrary (including Type~$\mathrm{III}$) von Neumann algebras, Fr\"ob and
+Much~\cite{FrobMuch2026} establish the sharp operational quantum Cram\'er--Rao bound via the
+SLD (Bures) quantum Fisher information $g_{\mathrm{SLD}}$, which is the minimal Petz monotone
+metric and lies strictly below $g_{\mathrm{BKM}}$ on noncentralizer directions
+($g_{\mathrm{SLD}}(y) < g_{\mathrm{BKM}}(y)$, Proposition~\ref{prop:petz_and_deficit}(1));
+BKM departure is therefore a well-defined geometric curvature criterion, not automatically a
+bound on optimal measurement variance. Physically, a disturbance that shifts the matter modular energy
 by~$s$ must be compensated by the observer's clock shifting by~$s$, so the observer resolves the
 excitation only to the extent that the clock wavefunction overlaps with its $s$-translate. A
 perfect clock would require a flat energy distribution of infinite mean energy; any realistic
@@ -203,9 +218,14 @@ $P \in L^1(\R_+)$. Two complementary questions organize the analysis:
     which equals minus eq.~(3.17) of~\cite{CLPW2023} when $(\cM, \omega)$ is instantiated as
     the de~Sitter static-patch algebra in the Bunch--Davies vacuum ($\Phi = \Psi_{\mathrm{dS}}$,
     $x = -x_{\mathrm{CLPW}} \ge 0$, where $S_\tau(\Phi_0) = -D_{\mathrm{KL}}(P\|P_{\mathrm{eq}})$
-    holds without slow-variation approximation). What is the trade-off between this intrinsic
-    algebraic entropy deficit $\Delta S(\rho_C)$ and the fractional distinguishability departure
-    from $g_{\mathrm{BKM}}(y)$?
+    holds without slow-variation approximation). In the $G_N \to 0$ crossed-product regime,
+    $\Delta S(\rho_C)$ is an $O(1)$ algebra-intrinsic tracial bookkeeping quantity rather than a
+    dynamical gravitational backreaction effect, and it depends only on the energy density~$P$
+    (hence is blind to mixed-clock dephasing at fixed~$P$; Remark~\ref{rem:mixed_zero_deficit}).
+    What is the sharp trade-off between $\Delta S(\rho_C)$ and fractional BKM curvature departure
+    from $g_{\mathrm{BKM}}(y)$---separating the genuinely KL-controlled near-tracial regime
+    ($\Delta S \to 0^+$) from the mean-energy-driven high-accuracy regime ($\varepsilon \downarrow 0$,
+    where $\Delta S = \EC - H(P)$ is dominated by $\EC$)?
 \end{enumerate}
 
 Answering both questions for arbitrary normal clocks requires working directly in
@@ -217,24 +237,28 @@ where $D = \id$ and $\Delta S(P_{\mathrm{eq}}) = 0$, a bounded unitary matter ex
 yield $S_{\widehat{\cM}} = +\infty$ for all small $\epsilon \neq 0$
 (Theorem~\ref{thm:unitary_obstruction}).
 
-\subsection{Overview of Results and Organization}
+\subsection{Overview of Results and Structural Spine}
 \label{sec:main_results}
 
-Sections~\ref{sec:setup}--\ref{sec:unbounded} develop five interconnected results (followed by
-discussion in Section~\ref{sec:discussion} and verification appendices), holding for any
-$\sigma$-finite von Neumann algebra $\cM$ in standard form with faithful normal state $\omega$,
-any normal clock state $\rho_C$ on $L^2(\R_+)$, and any centered noncentralizer matter
-direction $y \in \cM_{\mathrm{sa}} \setminus \cM_\omega$ (inducing the predual tangent
+To keep the operator-algebraic kernel theory clearly separated from the variational clock
+frontier and technical domain extensions, the paper is organized into two main parts followed
+by supporting boundary extensions (plus discussion in Section~\ref{sec:discussion} and
+verification appendices). All results hold for any $\sigma$-finite von Neumann algebra $\cM$ in
+standard form with faithful normal state $\omega$, any normal clock state $\rho_C$ on
+$L^2(\R_+)$, and any centered noncentralizer matter direction
+$y \in \cM_{\mathrm{sa}} \setminus \cM_\omega$ (inducing the predual tangent
 $\dot\varphi_y(b) := \langle\Omega, (JyJ)b\Omega\rangle$):
 
+\paragraph{Part~I: Operator-Algebraic BKM Geometry and Exact Spectral Transfer Kernels
+(Sections~\ref{sec:setup}--\ref{sec:correlated_entanglement}).}
 \begin{enumerate}
   \item \textbf{Non-dominated strong-BKM limit (Section~\ref{sec:setup},
-    Theorem~\ref{thm:nondom_limit}).} As our supporting analytical tool, we construct the
+    Theorem~\ref{thm:nondom_limit}).} As the analytical foundation, we construct the
     complete real Hilbert space $(\fT_D, Q_D^{1/2})$ of finite-BKM $L^1$ tangents around an
     arbitrary faithful density $D = e^x P(x) \in L^1(\cN_q,\tau)_+$ and prove weak lower
     semicontinuity together with a Peano second-order limit under strong $\fT_D$-convergence,
     requiring no operator-order domination of the state path.
-  \item \textbf{Factorized transfer kernel and harmonic-divergence deficit
+  \item \textbf{Forward factorized transfer kernel and harmonic-divergence deficit
     (Section~\ref{sec:factorized}, Theorem~\ref{thm:factorized_hessian},
     Proposition~\ref{prop:petz_and_deficit}).} For factorized perturbations
     $\varphi_\epsilon \otimes \rho_C$, the crossed-product relative entropy is $C^{2,1}$ with
@@ -242,39 +266,58 @@ $\dot\varphi_y(b) := \langle\Omega, (JyJ)b\Omega\rangle$):
     $H_{\rho_C}(y) = \int_{\R} K_{\rho_C}(s)\,d\mu_y(s) < g_{\mathrm{BKM}}(y)$, and a
     harmonic-divergence deficit representation yielding the profile-independent lower bound
     $\varepsilon_P(s) \ge c(|s|)/(\EC + |s|/2)^2$.
-  \item \textbf{Correlated geometry and minimum-BKM tangent lifting
+  \item \textbf{Correlated geometry and reverse minimum-BKM tangent lifting
     (Section~\ref{sec:correlated_entanglement}, Theorems~\ref{thm:correlated_3x3}
     and~\ref{thm:optimal_recovery}, Proposition~\ref{prop:commutant_cloaking}).} Via a unitary
     $L^2$-implementation $W$, we contrast fixing the unobserved kinematical marginal (which
     permits Schur depression and commutant invariance) against enforcing the observed
-    dressed-matter response $\tau(\eta\,\cE_+(b)) = \dot\varphi_y(b)$: minimizing $Q_D(\eta)$
-    over all tangents $\eta \in \fT_D$ gives the exact dual infimum
+    dressed-matter response $\tau(\eta\,\cE_+(b)) = \dot\varphi_y(b)$---a separate constrained
+    problem for which factorized tangents are infeasible (Remark~\ref{rem:factorized_infeasible}).
+    Minimizing $Q_D(\eta)$ over all tangents $\eta \in \fT_D$ yields the exact dual infimum
     $H_P^{\mathrm{opt}}(y) = \int_{\R} K_P^{\mathrm{opt}}(s)\,d\mu_y(s) > g_{\mathrm{BKM}}(y)$
     (feasible iff finite, with tangent-level Araki--Gibbs attainment) and a matching
     Chernoff--Young $1/\EC^2$ lower bound on $\Delta_P^{\mathrm{opt}}(s)$.
-  \item \textbf{Intrinsic CLPW entropy--precision frontier and sharp unrestricted Airy
-    asymptotics (Section~\ref{sec:clpw_frontier},
-    Theorems~\ref{thm:clpw_pythagorean_pinning}, \ref{thm:clpw_frontier},
+\end{enumerate}
+
+\paragraph{Part~II: Unrestricted Variational Clock Optimization and Intrinsic Entropy-Deficit
+Frontier (Section~\ref{sec:clpw_frontier}).}
+\begin{enumerate}
+  \setcounter{enumi}{3}
+  \item \textbf{Pythagorean ceiling, near-tracial slope, and unrestricted sharp Airy
+    asymptotics (Theorems~\ref{thm:clpw_pythagorean_pinning}, \ref{thm:clpw_frontier},
     and~\ref{thm:sharp_unrestricted_airy}, Proposition~\ref{prop:airy_optimizer}).}
-    Using $\Delta S(\rho_C) = D_{\mathrm{KL}}(P\|P_{\mathrm{eq}})$ as the intrinsic tracial
-    entropy cost, we prove automatic finite energy, the Pythagorean bound $\Delta S \ge \phi(\EC)$,
-    the genuinely KL-controlled sharp near-empty-de~Sitter local upper slope
-    $\sqrt{(e^{|s|}-1)/2}\,\sqrt{\Delta S}$ (noting mixed-clock dephasing in
-    Remark~\ref{rem:mixed_zero_deficit}), non-asymptotic two-sided high-precision bounds, and
-    the \emph{exact unrestricted leading asymptotics} over all normal clocks on $L^2(\R_+)$
-    (where $\Delta S = \EC - H(P)$ makes the leading $\varepsilon^{-1/2}$ term asymptotically
-    mean-energy-driven, with identical leading constants for $\Delta S_{\min}$ and $E_{C,\min}$):
+    Measuring clock cost inside $(\widehat{\cM},\tau)$ by
+    $\Delta S(\rho_C) = D_{\mathrm{KL}}(P\|P_{\mathrm{eq}}) = \EC - H(P)$ gives automatic
+    finite energy, the Pythagorean bound $\Delta S \ge \phi(\EC)$, the genuinely KL-controlled
+    sharp fixed-frequency near-empty-de~Sitter local upper slope
+    $\sqrt{(e^{|s|}-1)/2}\,\sqrt{\Delta S}$ (with Remark~\ref{rem:mixed_zero_deficit} noting
+    that $\Delta S$ is insensitive to mixed-clock dephasing), and non-asymptotic two-sided
+    high-accuracy bounds. The principal variational advance is
+    Theorem~\ref{thm:sharp_unrestricted_airy}, which removes all smoothness and fixed-shape
+    assumptions to prove the \emph{exact unrestricted leading asymptotics} over all normal
+    clocks on $L^2(\R_+)$:
     $\lim_{\varepsilon\downarrow 0}\sqrt{\varepsilon}\,\Delta S_{\min}^{\mathrm{prod}}(\varepsilon;y)=\sqrt{J_* A_y}$
     and $\lim_{\varepsilon\downarrow 0}\sqrt{\varepsilon}\,\Delta S_{\min}^{\mathrm{opt}}(\varepsilon;y)=\sqrt{J_* B_y}$,
-    with $J_* = \frac{16}{27}|a_1|^3$ attained asymptotically by Airy and Airy--Gamma mixtures
-    (Theorem~\ref{thm:sharp_unrestricted_airy}).
+    with $J_* = \frac{16}{27}|a_1|^3$ attained asymptotically by Airy and Airy--Gamma-$3$
+    mixtures. Because $\Delta S = \EC - H(P)$ with $H(P) \le 1 + \ln \EC$, this leading
+    $\varepsilon^{-1/2}$ law is mean-energy-driven (identical leading constants for
+    $\Delta S_{\min}$ and $E_{C,\min}$, inheriting the classical half-line Airy constant $J_*$);
+    the new content lies in lifting that bound to both nonlocal crossed-product BKM functionals
+    over unrestricted normal clocks via tightness, one-sided mollification, Fatou's lemma, and
+    exponential-tail mixtures.
+\end{enumerate}
+
+\paragraph{Supporting Domain Extensions (Section~\ref{sec:unbounded}).}
+\begin{enumerate}
+  \setcounter{enumi}{4}
   \item \textbf{Unbounded affiliated observables and unitary obstruction
-    (Section~\ref{sec:unbounded}, Theorems~\ref{thm:unbounded_completion}
-    and~\ref{thm:unitary_obstruction}).} We construct the inside-$\cH$ completion
+    (Theorems~\ref{thm:unbounded_completion} and~\ref{thm:unitary_obstruction}).} As
+    supporting technical boundary checks for Part~I, we construct the inside-$\cH$ completion
     $\cH_{\mathrm{BKM}}(\cM, \omega) = \cH_J \ominus \R\Omega$ realizing factorized transfer
     along $\tanh(\epsilon Y)$ for all centered affiliated $Y$ with $\Omega \in \Dom(Y)$, and
     exhibit a bounded block-triple unitary generator with finite tangent norm $Q_D(\eta_U) < \infty$
-    yet $S_{\widehat{\cM}} = +\infty$ for all small $\epsilon \neq 0$.
+    yet $S_{\widehat{\cM}} = +\infty$ for all small $\epsilon \neq 0$, establishing sharpness of
+    the strong-$\fT_D$ convergence hypothesis in Theorem~\ref{thm:nondom_limit}(2).
 \end{enumerate}
 
 \subsection{Relation to Prior Work, Especially Faulkner--Speranza (2024)}
@@ -388,9 +431,14 @@ $L(P(u), e^s P(u+s))^{-1}$ kernel weight). What does \emph{not} follow from~\cit
 is: (a)~the compressed Type~$\mathrm{II}_1$ positive-energy corner $e_+ = \id_{[0,\infty)}(x)$,
 where $x = 0$ introduces a sharp $\Omega(L^{-1})$ boundary-wall obstruction whenever
 $P(0^+) > 0$; (b)~arbitrary \emph{mixed} clocks $\rho_C$ (where the product lift is no longer a
-pure Petz-recovery image and dephasing strictly depresses $K_{\rho_C} < K_P$); and (c)~the
-reverse $\cE_+^*$ minimum-BKM tangent-lifting problem $K_P^{\mathrm{opt}}$ over correlated
-matter--clock tangents.
+pure Petz-recovery image and mixed-state dephasing depresses $K_{\rho_C}(s) \le K_P(s)$, with
+strict inequality at a fixed nonzero frequency $s_0$ determined by failure of collinearity of
+the clock ensemble vectors $v(u)$ and $v(u+s_0)$ on a positive-measure subset of $\Omega_{s_0}$:
+for example, a mixture of two pure clocks sharing $P$ with relative phase $e^{2\pi i x/s_0}$ is
+genuinely mixed yet still attains $K_{\rho_C}(s_0) = K_P(s_0)$, whereas relative phase
+$e^{i\pi x/s_0}$ annihilates $K_{\rho_C}(s_0)$; see Section~\ref{sec:factorized_hessian} and
+Remark~\ref{rem:mixed_zero_deficit}); and (c)~the reverse $\cE_+^*$ minimum-BKM tangent-lifting
+problem $K_P^{\mathrm{opt}}$ over correlated matter--clock tangents.
 
 We extend this framework in five directions (summarized in Table~\ref{tab:prior_comparison}):
 (i)~on the finite positive-energy corner $e_+ = \id_{[0,\infty)}(x)$, we derive the
@@ -430,12 +478,18 @@ CLPW~\cite{CLPW2023} & de~Sitter Type~$\mathrm{II}_1$ corner; vacuum-clock \& sl
 Faulkner--Speranza \cite{FaulknerSperanza2024} (\S 5) & Horizon crossed product ($\mathrm{II}_\infty$); pure $f = \sqrt{g}$ (exact \& slow $g'/g \ll 1$) &
   Petz-image product states; DPI $\Delta S_{\mathrm{FS}} \ge 0$; exact Kubo--Ando formula (5.23); $O(k_g)$ term (5.28). &
   Explicit kernels $K_{\rho_C}, K_P^{\mathrm{opt}}$ on $\R_+$ (incl.\ mixed/irregular clocks); dual lifting; sharp Airy $\Delta S$ asymptotics. \\
+Kirklin~\cite{Kirklin2025} & Horizon crossed product with null translations; dynamical cuts (QRF clocks) &
+  Modified GSL beyond the semiclassical regime without UV cutoff, bounded below by cut/clock free energy. &
+  Static second-order BKM curvature kernels on fixed $e_+$ corner and sharp unrestricted variational clock asymptotics. \\
 De~Vuyst--Eccles--H\"ohn--Kirklin~\cite{DeVuystEcclesHoehnKirklin2025} & Multi-observer QRF crossed products; non-ideal / entangled clocks &
   Observer-dependent Type~$\mathrm{II}$ entropies; leading clock--field entanglement corrections. &
   Exact second-order relative-entropy Hessians ($3\times 3$ block, Schur depression, dual lifting kernel $K_P^{\mathrm{opt}}$). \\
 Reible~\cite{Reible2025}, Chatterjee~\cite{Chatterjee2026} & Single von Neumann algebra $\cM$ (no clock) &
   Uhlmann monotonicity \& two-sided Bogoliubov inequality; Type~$\mathrm{III}$ BKM susceptibility. &
   Crossed-product clock transfer kernels, non-dominated $L^1$ strong-BKM limit, and unitary obstruction. \\
+Fr\"ob--Much~\cite{FrobMuch2026} & Arbitrary (incl.\ Type~$\mathrm{III}$) von Neumann algebras (local QFT metrology) &
+  Operational SLD (Bures) quantum Fisher information $g_{\mathrm{SLD}}$ via Uhlmann fidelity; sharp Cram\'er--Rao bound. &
+  Complementary BKM relative-entropy Hessian $g_{\mathrm{BKM}}$ ($g_{\mathrm{SLD}} < g_{\mathrm{BKM}}$) under crossed-product clock dressing. \\
 Zhong~\cite{Zhong2026}, Lin--Mondal~\cite{LinMondal2026} & Crossed product; slow-clock factorization / dynamical fluctuation GSL &
   Asymptotic slow-clock factorization; dynamical finite-width GSL from fluctuation theorems. &
   Static non-asymptotic finite-$\EC$ / finite-$\Delta S$ BKM transfer \& dual lifting bounds (exact Airy limit). \\
@@ -449,6 +503,14 @@ Jensen--Sorce--Speranza~\cite{JSS2023}, and Kudler-Flam--Leutheusser--Satishchan
 developed the gravitational crossed-product paradigm and generalized entropy for de~Sitter,
 black holes, and general subregions; extensions to edge modes, two-area algebras, and complete
 horizon symmetry groups appear in~\cite{AliAhmadJefferson2023,KlingerLeigh2024,CaoFaulknerWang2025,KKS2026}.
+Building on Faulkner and Speranza's boost-invariant crossed-product GSL~\cite{FaulknerSperanza2024},
+Kirklin~\cite{Kirklin2025} imposed null-translation invariance via dynamical cuts (idealized
+quantum reference frames locating a horizon cut) to prove a modified GSL valid to all orders
+beyond the semiclassical regime and without a UV cutoff, with the generalized-entropy change
+bounded below by the free energy of the clock/cut degrees of freedom. Whereas
+Kirklin~\cite{Kirklin2025} studies first-order generalized-entropy evolution across dynamical
+horizon cuts, our work fixes the positive-energy corner $e_+$ and analyzes static second-order
+Araki relative-entropy curvature (BKM transfer kernels and variational clock frontiers).
 From the perspective of quantum reference frames (QRFs) and the Wigner--Araki--Yanase (WAY)
 measurement limitations~\cite{BartlettRudolphSpekkens2007,LoveridgeMiyaderaBusch2018}, the
 positive-energy clock serves as a non-ideal covariant time reference frame; in the gravitational
@@ -466,15 +528,23 @@ monotone metrics and nonparametric Orlicz manifolds~\cite{Petz1996,LesniewskiRus
 underpin gravitational canonical energy~\cite{HollandsWald2013,LashkariVanRaamsdonk2016},
 alongside Reible's exposition of relative-entropy monotonicity and the two-sided Bogoliubov
 inequality for KMS states~\cite{Reible2025} and Chatterjee's Type~$\mathrm{III}$ BKM
-susceptibility analysis~\cite{Chatterjee2026}. In the
-crossed-product setting, Zhong~\cite{Zhong2026} established semiclassical factorization of
-crossed-product relative entropy in the asymptotic slow-clock limit $\EC \to \infty$,
-Mondal~\cite{Mondal2026} analyzed first-order JLMS matching for coherent excitations, and
-Lin--Mondal~\cite{LinMondal2026} derived dynamical finite-width GSL corrections from channel
-fluctuation theorems (whereas our results quantify static second-order relative-entropy
-curvature from below and above $g_{\mathrm{BKM}}$). Remark~\ref{rem:4d_diamond} briefly notes
-the external-budget balance alongside the Salecker--Wigner / Ng--van~Dam quantum-clock
-literature~\cite{SaleckerWigner1958,NgVanDam2005}.
+susceptibility analysis~\cite{Chatterjee2026}. In a closely complementary metrological
+direction, Fr\"ob and Much~\cite{FrobMuch2026} recently defined the SLD (Bures) quantum Fisher
+information on arbitrary (including Type~$\mathrm{III}$) von Neumann algebras via Uhlmann's
+transition probability and proved a sharp quantum Cram\'er--Rao bound for collective
+measurements. Distinguishing their operational SLD precision limit ($g_{\mathrm{SLD}}$) from
+our BKM relative-entropy curvature ($g_{\mathrm{BKM}}$, with $g_{\mathrm{SLD}} < g_{\mathrm{BKM}}$
+on noncentralizer directions) is essential: our transfer kernels $K_{\rho_C}$ and
+$K_P^{\mathrm{opt}}$ quantify geometric distortion of the relative-entropy Hessian on
+$\widehat{\cM}$, not the minimum statistical variance attainable by optimal measurements on
+$\cM$. In the crossed-product setting, Zhong~\cite{Zhong2026} established semiclassical
+factorization of crossed-product relative entropy in the asymptotic slow-clock limit
+$\EC \to \infty$, Mondal~\cite{Mondal2026} analyzed first-order JLMS matching for coherent
+excitations, and Lin--Mondal~\cite{LinMondal2026} derived dynamical finite-width GSL
+corrections from channel fluctuation theorems (whereas our results quantify static second-order
+relative-entropy curvature from below and above $g_{\mathrm{BKM}}$). Remark~\ref{rem:4d_diamond}
+briefly notes the external-budget balance alongside the Salecker--Wigner / Ng--van~Dam
+quantum-clock literature~\cite{SaleckerWigner1958,NgVanDam2005}.
 
 \FloatBarrier
 % ============================================================================
@@ -963,7 +1033,11 @@ leaving its support $q$, the relative entropy $S_{\widehat{\cM}}(\hat\rho(\epsil
 the factorized transfer kernel invariant. In particular, every \emph{pure} clock
 $\rho_C = |f\rangle\langle f|$ carrying an arbitrary phase profile has
 $|G_{\rho_C, s}(u)|^2 = P(u)P(u+s)$ and therefore attains the pure envelope $K_{\rho_C} = K_P$;
-strict contraction $K_{\rho_C}(s) < K_P(s)$ arises solely from mixed-state dephasing.
+contraction $K_{\rho_C}(s) < K_P(s)$ can arise only from mixed-state dephasing, and is strict
+at a fixed $s \neq 0$ if and only if the ensemble vectors $v(u)$ and $v(u+s)$ fail to be
+collinear on a positive-measure subset of $\Omega_s$ (in particular, a mixed clock combining
+two pure states with identical $P$ and relative phase $e^{2\pi i x/s_0}$ still attains
+$K_{\rho_C}(s_0) = K_P(s_0)$ at $s = s_0$).
 
 Choosing Borel representatives of each $f_r$ vanishing on $(-\infty, 0)$ such that
 $v(x) := (\sqrt{\lambda_r}f_r(x))_r$ obeys $\|v(x)\|_{\ell^2}^2 = P(x) < \infty$ everywhere,
@@ -1192,7 +1266,11 @@ the positive-energy corner $e_+$, pure phase-carrying clocks still achieve $K_{\
 whereas mixed clocks can incur additional dephasing contraction $K_{\rho_C} < K_P$). Uhlmann's
 data-processing inequality therefore permits the output BKM curvature on $\widehat{\cM}$ to
 drop below every monotone curvature on $\cM$---quantified at $P_{\mathrm{eq}}$ by the
-suppression factor $(1 - e^{-|s|})/|s|$ (e.g.\ a $36.8\%$ loss at $s = 1$).
+suppression factor $(1 - e^{-|s|})/|s|$ (e.g.\ a $36.8\%$ loss at $s = 1$). Notice also that
+while $g_{\mathrm{SLD}}(y)$ sets the sharp operational quantum Cram\'er--Rao precision limit
+for local measurements on $\cM$~\cite{FrobMuch2026}, $H_{P_{\mathrm{eq}}}(y)$ measures the
+output BKM relative-entropy curvature on $\widehat{\cM}$ rather than operational estimation
+variance.
 \end{remark}
 
 \begin{proof}[Proof of Proposition~\ref{prop:petz_and_deficit}]
@@ -1651,8 +1729,19 @@ $S_\tau(\Phi_0) = -D_{\mathrm{KL}}(P \| P_{\mathrm{eq}}) = -\EC(P) + H(P)$ repro
 of~\cite{CLPW2023} exactly in the vacuum-clock sector (its physical identification with
 semiclassical geometric generalized entropy carries the usual $G_N \to 0$ validity regime
 of~\cite{CLPW2023}). Both the tracial entropy cost $\Delta S(\rho_C)$ and the second-order
-distinguishability departures $(\fE_{\rho_C}(y), \Delta_P^{\mathrm{opt}}(y))$ thus live natively
-inside $(\widehat{\cM}, \tau)$, with no external horizon-size parameter.
+BKM curvature departures $(\fE_{\rho_C}(y), \Delta_P^{\mathrm{opt}}(y))$ thus live natively
+inside $(\widehat{\cM}, \tau)$, with no external horizon-size parameter. Two interpretive
+calibrations should be kept in mind throughout this section: first, in the $G_N \to 0$
+crossed-product limit, $\Delta S(\rho_C)$ is an $O(1)$ algebra-intrinsic tracial entropy
+bookkeeping quantity that depends only on $P$ (and is therefore blind to mixed-clock dephasing
+at fixed $P$, Remark~\ref{rem:mixed_zero_deficit}), rather than a complete physical clock
+resource or dynamical gravitational backreaction; second, because $\Delta S = \EC - H(P)$ with
+$H(P) \le 1 + \ln \EC$, the high-accuracy leading asymptotics ($\varepsilon \downarrow 0$,
+$\EC \to \infty$) in Section~\ref{sec:clpw_high_precision} are mean-energy-driven and inherit
+the classical half-line Airy constant $J_*$, whereas the genuinely KL-controlled regime is the
+local near-tracial ceiling ($\Delta S \to 0^+$) of Theorem~\ref{thm:clpw_pythagorean_pinning}(3)
+together with the $-\frac{1}{2}\ln(1/\varepsilon)$ differential-entropy shift in
+Theorem~\ref{thm:clpw_frontier}.
 
 \subsection{Pythagorean Identity, Automatic Finite Energy, and Near-Empty-de~Sitter Ceiling}
 \label{sec:clpw_pythagorean}
@@ -2021,7 +2110,7 @@ minimizing the dimensionless uncertainty product
 $\EC(p)^2 J(p) = 4(\int_0^\infty u\psi(u)^2\,du)^2(\int_0^\infty \psi'(u)^2\,du)$. This
 half-line Dirichlet Airy uncertainty minimization arises across quantum optics, positive-generator
 quantum metrology, positive-Hamiltonian time--energy uncertainty relations, and statistical
-dispersion theory~\cite{SummyPegg1990,BandillaPaulRitze1991,BrunettiFredenhagen2002,BerryHallZwierzWiseman2012,KostalLanskyPokora2011,KostalLanskyPokora2013}
+dispersion theory~\cite{SummyPegg1990,BandillaPaulRitze1991,BrunettiFredenhagen2002,KiukasEtAl2012,BerryHallZwierzWiseman2012,KostalLanskyPokora2011,KostalLanskyPokora2013}
 (in particular, Kostal, Lansky, and Pokora~\cite{KostalLanskyPokora2013} derived the minimum
 numerically as $\approx 7.5744$); its unique minimizer up to positive dilation
 $u \mapsto \lambda u$ ($\lambda > 0$) is the Dirichlet Airy ground state
@@ -2706,21 +2795,28 @@ bounds.
 
 Evaluating the clock cost natively inside the finite observer algebra $(\widehat{\cM}, \tau)$
 via $\Delta S(\rho_C) = D_{\mathrm{KL}}(P\|P_{\mathrm{eq}})$ removes the need for any external
-horizon-size ansatz in the $G_N \to 0$ crossed-product limit: near empty de~Sitter
-($\Delta S \to 0^+$), both the factorized and minimum-BKM tangent-lifting kernels obey the
-sharp local upper slope $\sqrt{(e^{|s|}-1)/2}\,\sqrt{\Delta S}$ (with
-Remark~\ref{rem:mixed_zero_deficit} highlighting that $\Delta S$ is blind to mixed-clock
-dephasing), while in the high-precision regime ($\varepsilon \to 0^+$), explicit non-asymptotic
-bounds establish $\Delta S_{\min}(\varepsilon; y) = \Theta_y(\varepsilon^{-1/2})$ on both sides
-(Theorem~\ref{thm:clpw_frontier}) and Theorem~\ref{thm:sharp_unrestricted_airy} resolves the
-unrestricted sharp leading asymptotics completely:
+horizon-size ansatz in the $G_N \to 0$ crossed-product limit, while keeping three interpretive
+boundaries clear: (i)~our fractional departures quantify geometric BKM relative-entropy
+curvature accuracy rather than operational quantum Cram\'er--Rao estimation error (which is
+governed on general von Neumann algebras by the SLD/Bures metric $g_{\mathrm{SLD}} < g_{\mathrm{BKM}}$;
+Fr\"ob--Much~\cite{FrobMuch2026}); (ii)~the forward factorized kernel $K_{\rho_C}$ and reverse
+minimum-BKM tangent-lifting kernel $K_P^{\mathrm{opt}}$ solve two distinct problems
+(Remark~\ref{rem:factorized_infeasible}); and (iii)~near empty de~Sitter ($\Delta S \to 0^+$),
+both kernels obey the genuinely KL-controlled sharp local upper slope
+$\sqrt{(e^{|s|}-1)/2}\,\sqrt{\Delta S}$ (with Remark~\ref{rem:mixed_zero_deficit} highlighting
+that $\Delta S$ is an $O(1)$ tracial bookkeeping quantity blind to mixed-clock dephasing),
+whereas in the high-accuracy regime ($\varepsilon \to 0^+$), $\Delta S = \EC - H(P)$ makes the
+leading $\varepsilon^{-1/2}$ law mean-energy-driven: explicit non-asymptotic bounds establish
+$\Delta S_{\min}(\varepsilon; y) = \Theta_y(\varepsilon^{-1/2})$ on both sides
+(Theorem~\ref{thm:clpw_frontier}), and Theorem~\ref{thm:sharp_unrestricted_airy} resolves the
+unrestricted sharp leading asymptotics completely over all normal clocks:
 $\lim_{\varepsilon\downarrow 0}\sqrt{\varepsilon}\,\Delta S_{\min}^{\mathrm{prod}}(\varepsilon; y) = \sqrt{J_* A_y}$
 and
 $\lim_{\varepsilon\downarrow 0}\sqrt{\varepsilon}\,\Delta S_{\min}^{\mathrm{opt}}(\varepsilon; y) = \sqrt{J_* B_y}$
-with the Dirichlet Airy constant $J_* = \frac{16}{27}|a_1|^3$ (attained asymptotically by pure
-Airy clocks on the factorized side and by Airy--Gamma-$3$ convex mixtures on the optimal-lifting
-side; determining the exact subleading correction beyond the leading $\varepsilon^{-1/2}$ term
-and the finite-$\varepsilon$ optimizer remains open).
+with the classical half-line Dirichlet Airy constant $J_* = \frac{16}{27}|a_1|^3$ (attained
+asymptotically by pure Airy clocks on the factorized side and by Airy--Gamma-$3$ convex
+mixtures on the optimal-lifting side; determining the exact subleading correction beyond the
+leading $\varepsilon^{-1/2}$ term and the finite-$\varepsilon$ optimizer remains open).
 
 Three natural directions remain open for further work:
 \begin{enumerate}
@@ -2731,10 +2827,12 @@ Three natural directions remain open for further work:
     corresponding to our kernel-weighted metric $H_{\rho_C}(y)$ and dual floor
     $H_P^{\mathrm{opt}}(y)$ would provide a direct bulk check of these finite-bandwidth
     corrections.
-  \item \textbf{Dynamical and non-crossed-product clocks:} Testing whether analogous transfer
-    kernels and entropy--precision bounds survive in dynamical-clock constructions that are not
-    manifestly crossed products---such as rolling-inflaton or evaporating black-hole
-    algebras~\cite{ChenPenington2024}---and in finite-entropy models such as double-scaled SYK.
+  \item \textbf{Dynamical cuts, beyond-semiclassical GSL, and non-crossed-product clocks:}
+    Testing whether analogous transfer kernels and variational clock bounds survive for
+    dynamical-cut horizon algebras beyond the semiclassical regime~\cite{Kirklin2025},
+    dynamical-clock constructions that are not manifestly crossed products---such as
+    rolling-inflaton or evaporating black-hole algebras~\cite{ChenPenington2024}---and
+    finite-entropy models such as double-scaled SYK.
   \item \textbf{Unitary convergence domains and finite-$\varepsilon$ optimizers:} Classifying
     the exact domain of affiliated unitary generators $Y$ for which
     $S_{\widehat{\cM}}(\Phi_{\varphi_\epsilon^U,\rho_C}\|\Phi_0)$ remains finite and attains
@@ -2751,8 +2849,17 @@ the machine-readable theorem index (\texttt{THEOREM\_MAP.json}), and the standal
 package \texttt{CLPWInfoGeom} (pinned Mathlib commit
 \texttt{\footnotesize fc4f59e577feb1a4\allowbreak 956671bc04ac18aa\allowbreak af8cd842})
 are archived with this manuscript in the publication bundle
-\texttt{crossed-product-clpw-info-geometry-v4} (verified by \texttt{SHA256SUMS.txt} and
+\texttt{crossed-product-clpw-info-geometry-v5} (verified by \texttt{SHA256SUMS.txt} and
 \texttt{README.md}).
+
+\paragraph{Authorship and AI Assistance.}
+This manuscript, its companion numerical verification scripts, and the auxiliary Lean~4 proof
+modules were primarily generated and revised using an AI-assisted mathematical research
+workflow (large-language-model derivation, drafting, and formalization under human direction).
+Independent line-by-line human verification of every operator-algebraic proof has not been
+performed; the analytical arguments should be read alongside the reproducible numerical
+benchmarks, live-checked citations, and auxiliary Lean~4 scalar/measure modules archived in
+the companion bundle.
 
 \paragraph{Funding and Competing Interests.}
 The authors declare no competing financial or non-financial interests. No external funding was
@@ -2820,32 +2927,28 @@ identities and bounds of Sections~\ref{sec:factorized}--\ref{sec:unbounded}.}
 \FloatBarrier
 \clearpage
 % ============================================================================
-\section{Formal Verification in Lean~4}
+\section{Auxiliary Formal Verification in Lean~4}
 \label{app:lean}
 
-The standalone Lean~4.36.0 package \texttt{CLPWInfoGeom} (pinned Mathlib commit
+The standalone Lean~4.36.0 package \texttt{CLPWInfoGeom} (Mathlib commit
 \texttt{\footnotesize fc4f59e5\allowbreak 77feb1a4\allowbreak 956671bc\allowbreak 04ac18aa\allowbreak af8cd842})
-comprises five proof modules totaling $4{,}036$ lines of proof code together with a $168$-line
-compile-time \texttt{Lean.collectAxioms} audit (\texttt{CLPWInfoGeom.\allowbreak AxiomAudit})
-verifying that all $65$ public \texttt{theorem} declarations depend strictly on Lean's three
-standard axioms \texttt{[propext, Classical.choice, Quot.sound]}, with zero \texttt{sorry},
-zero \texttt{native\_decide}, and zero custom axioms.
-
-Because current Mathlib libraries do not include Tomita--Takesaki modular theory, Haagerup's
-dual-weight trace, or noncommutative $L^p$ resolvent calculus, the Lean formalization covers
-the scalar, finite-sum, and Mathlib \texttt{MeasureTheory.Measure} Bochner-integral
-inequalities underlying our main results, while all operator-algebraic constructions and
-functional-analytic limits are proved analytically in Sections~\ref{sec:setup}--\ref{sec:unbounded}.
-Tables~\ref{tab:lean_scope} and~\ref{tab:lean_correspondence} record this boundary and list all
-$65$ verified declarations.
+comprises five modules and a compile-time \texttt{Lean.collectAxioms} audit
+(\texttt{CLPWInfoGeom.\allowbreak AxiomAudit}) verifying that all $65$ public \texttt{theorem}
+declarations use only \texttt{[propext, Classical.choice, Quot.sound]} (zero \texttt{sorry},
+zero \texttt{native\_decide}). This formalization is strictly \emph{auxiliary}: it
+machine-checks scalar, finite-sum, convexity, and \texttt{MeasureTheory.Measure}
+Bochner-integral inequalities, and does \emph{not} formalize Takesaki's crossed product,
+Tomita--Takesaki modular theory, Haagerup's trace, Araki perturbation theory, the operator
+completion $(\fT_D, Q_D^{1/2})$, or the unrestricted compactness proof of
+Theorem~\ref{thm:sharp_unrestricted_airy} (all proved analytically in
+Sections~\ref{sec:setup}--\ref{sec:unbounded}; see Tables~\ref{tab:lean_scope}--\ref{tab:lean_correspondence}).
 
 \begin{table}[!htbp]
 \centering
-\caption{Scope of the Lean~4.36.0 formalization (\texttt{CLPWInfoGeom}, $65$ public
-\texttt{theorem} declarations strictly in \texttt{[propext, Classical.choice, Quot.sound]}).}
+\caption{Scope of the auxiliary Lean~4.36.0 formalization (\texttt{CLPWInfoGeom}, $65$ scalar/measure declarations).}
 \label{tab:lean_scope}
 \scriptsize
-\renewcommand{\arraystretch}{1.04}
+\renewcommand{\arraystretch}{1.02}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{5.8cm}>{\raggedright\arraybackslash}p{5.2cm}@{}}
 \toprule
 \textbf{Lean Module (Count)} & \textbf{Machine-Checked in Lean~4.36.0} & \textbf{Proved Analytically in the Text} \\
@@ -2890,7 +2993,7 @@ Thms.~\ref{thm:correlated_3x3}, \ref{thm:optimal_recovery}
   & \texttt{schur\_complement\_minimization}, \texttt{schur\_complement\_strict\_lt\_iff}, \texttt{block\_3x3\_clock\_decoupling}, \texttt{young\_chernoff\_lower\_bound}, \texttt{young\_chernoff\_upper\_bound}, \texttt{K\_eq\_opt\_ordering\_chain}, \texttt{K\_eq\_duality\_product\_and\_kms}, \texttt{Bhat\_pos\_and\_lt\_quarter}, \texttt{entanglement\_bandwidth\_obstruction\_pointwise}, \texttt{measure\_ratio\_deficit\_ge\_harmonic}, \texttt{measure\_opt\_minimax\_balance}. \\
 Thms.~\ref{thm:clpw_pythagorean_pinning}, \ref{thm:clpw_frontier}, \ref{thm:sharp_unrestricted_airy}
   & \texttt{CLPWEntropyFrontier} (\texttt{CLPWFrontier}, $18$)
-  & \texttt{kl\_gibbs\_nonneg}, \texttt{phi\_nonneg\_and\_strictMonoOn}, \texttt{clpw\_auto\_finite\_energy\_and\_linear\_bound}, \texttt{clpw\_deficit\_ge\_phi\_mean}, \texttt{elem\_lambert\_energy\_ceiling}, \texttt{binary\_kl\_pinsker}, \texttt{clpw\_tail\_pinning\_scalar}, \texttt{clpw\_tail\_pinning\_measure}, \texttt{clpw\_near\_ds\_pinsker\_pinning}, \texttt{clpw\_frontier\_fixed\_budget}, \texttt{clpw\_frontier\_target\_precision\_log\_shift}, \texttt{clpw\_measure\_frontier\_integrated}, \texttt{clpw\_constructive\_log\_shift\_upper}, \texttt{fisher\_density\_jointly\_convex}, \texttt{harmonic\_divergence\_jointly\_convex}, \texttt{hellinger\_sq\_jointly\_convex}, \texttt{chernoff\_gap\_jointly\_convex}, \texttt{mixture\_optimal\_lifting\_tail\_bound}. \\
+  & \texttt{kl\_gibbs\_nonneg}, \texttt{phi\_nonneg\_and\_strictMonoOn}, \texttt{kl\_gibbs\_auto\_finite\_mean\_bound}, \texttt{kl\_gibbs\_ge\_phi\_mean}, \texttt{elem\_lambert\_energy\_ceiling}, \texttt{binary\_kl\_pinsker}, \texttt{logMean\_tail\_pinning\_scalar}, \texttt{logMean\_tail\_pinning\_measure}, \texttt{pinsker\_tail\_pinning\_scalar}, \texttt{scalar\_frontier\_fixed\_budget\_ineq}, \texttt{scalar\_frontier\_target\_log\_shift\_ineq}, \texttt{measure\_frontier\_integrated\_ineq}, \texttt{scalar\_constructive\_log\_shift\_upper}, \texttt{fisher\_density\_jointly\_convex}, \texttt{harmonic\_divergence\_jointly\_convex}, \texttt{hellinger\_sq\_jointly\_convex}, \texttt{chernoff\_gap\_jointly\_convex}, \texttt{mixture\_optimal\_lifting\_tail\_bound}. \\
 Thms.~\ref{thm:clpw_frontier}(3), \ref{thm:unbounded_completion}, \ref{thm:unitary_obstruction}
   & \texttt{UnboundedClosure} (\texttt{CorrelatedBridge}, $9$)
   & \texttt{abs\_pow\_mul\_K\_BKM\_le}, \texttt{bkm\_moment\_integrable\_of\_kms}, \texttt{bkm\_closure\_contraction}, \texttt{tanh\_abs\_le\_abs}, \texttt{tanh\_sub\_id\_abs\_le\_sq}, \texttt{hessian\_sandwich\_limit}, \texttt{scalar\_chi2\_bkm\_bound}, \texttt{unitary\_bkm\_kernel\_identity}, \texttt{gamma3\_unconditional\_ratio\_bound}. \\
@@ -3019,6 +3122,11 @@ H.~Casini, M.~Huerta, and R.~C.~Myers,
 ``Towards a derivation of holographic entanglement entropy,''
 JHEP \textbf{05} (2011) 036, \href{https://arxiv.org/abs/1102.0440}{arXiv:1102.0440}.
 
+\bibitem{KiukasEtAl2012}
+J.~Kiukas, A.~Ruschhaupt, P.~O.~Schmidt, and R.~F.~Werner,
+``Exact energy-time uncertainty relation for arrival time by absorption,''
+J.\ Phys.\ A: Math.\ Theor.\ \textbf{45} (2012) 185301, \href{https://arxiv.org/abs/1109.5087}{arXiv:1109.5087}.
+
 \bibitem{BerryHallZwierzWiseman2012}
 D.~W.~Berry, M.~J.~W.~Hall, M.~Zwierz, and H.~M.~Wiseman,
 ``Optimal Heisenberg-style bounds for the average performance of arbitrary phase estimates,''
@@ -3111,6 +3219,11 @@ C.-H.~Chen and G.~Penington,
 ``A clock is just a way to tell the time: gravitational algebras in cosmological spacetimes,''
 \href{https://arxiv.org/abs/2406.02116}{arXiv:2406.02116} (2024).
 
+\bibitem{Kirklin2025}
+J.~Kirklin,
+``Generalised second law beyond the semiclassical regime,''
+JHEP \textbf{07} (2025) 192, \href{https://arxiv.org/abs/2412.01903}{arXiv:2412.01903}.
+
 \bibitem{DeVuystEcclesHoehnKirklin2025}
 J.~De~Vuyst, S.~Eccles, P.~A.~H\"ohn, and J.~Kirklin,
 ``Crossed products and quantum reference frames: on the observer-dependence of gravitational entropy,''
@@ -3145,6 +3258,11 @@ R.~Chatterjee,
 A.~Mondal,
 ``Holography in the linearized quantum gravity regime and modular crossed product,''
 \href{https://arxiv.org/abs/2607.27337}{arXiv:2607.27337} (2026).
+
+\bibitem{FrobMuch2026}
+M.~Fr\"ob and A.~Much,
+``Local Quantum Metrology: Precision Limits for Observers in QFT,''
+\href{https://arxiv.org/abs/2611.17948}{arXiv:2611.17948} (2026).
 
 \bibitem{LinMondal2026}
 F.-L.~Lin and S.~Mondal,

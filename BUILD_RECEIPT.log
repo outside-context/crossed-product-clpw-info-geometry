@@ -1,5 +1,5 @@
-# Build & Verification Receipt — crossed-product-clpw-info-geometry-v4
-Date (UTC): 2026-12-16
+# Build & Verification Receipt — crossed-product-clpw-info-geometry-v5
+Date (UTC): 2026-12-17
 Author: Whetstone Math <whetstone@outside-context.dev>
 
 ## 1. Manuscript Compilation (Deterministic UTC)
@@ -10,40 +10,49 @@ LaTeX warnings: 0
 Overfull/Underfull hbox warnings: 0
 Float placement:
   - Table 1: p. 7 (Section 1.3)
-  - Figure 1: p. 23 (Section 4)
-  - Figure 2: p. 27 (Section 5.1)
-  - Figure 3: p. 35 (Section 5.2)
-  - Figure 4: p. 39 (Section 6.2)
-  - Table 2: p. 41 (Appendix A)
+  - Figure 1: p. 24 (Section 4)
+  - Figure 2: p. 28 (Section 5.1)
+  - Figure 3: p. 36 (Section 5.2)
+  - Figure 4: p. 40 (Section 6.2)
+  - Table 2: p. 42 (Appendix A)
   - Table 3: p. 43 (Appendix B)
   - Table 4: p. 44 (Appendix B)
-  - References: pp. 45-47 (0 figures/tables after references)
+  - References: pp. 45-47 (52 entries, 0 figures/tables after references)
 
-## 2. Formal Verification (Lean 4.36.0)
+## 2. Bibliography Verification (arXiv API)
+Checked arXiv entries: 35/35 checked via verify_arxiv_bib.py against export.arxiv.org
+  (32 OK; 3 diacritic-formatting [CHECK]s only: Jencova2006, DeVuystEcclesHoehnKirklin2025, FrobMuch2026 — each with title overlap=1.0 and matching authors confirmed)
+Non-arXiv entries: 17 (classical monographs and journal articles)
+Added live-verified citations in v5:
+  - Fröb & Much, arXiv:2611.17948 ("Local Quantum Metrology: Precision Limits for Observers in QFT")
+  - Kirklin, arXiv:2412.01903 ("Generalised second law beyond the semiclassical regime", JHEP 07 (2025) 192)
+  - Kiukas, Ruschhaupt, Schmidt & Werner, arXiv:1109.5087 ("Exact Energy-Time Uncertainty Relation for Arrival Time by Absorption", J. Phys. A 45 (2012) 185301)
+
+## 3. Auxiliary Formal Verification (Lean 4.36.0 — scalar/measure inequalities only)
 Toolchain: leanprover/lean4:v4.36.0
+Package name in lakefile.toml and lake-manifest.json: CLPWInfoGeom
 Pinned Mathlib rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
-Commands:
+Commands (isolated build; .lake absent from shipped bundle):
   - lake build CLPWInfoGeom CLPWInfoGeom.AxiomAudit -> Build completed successfully (7212 jobs)
   - lake env lean CLPWInfoGeom/AxiomAudit.lean -> AXIOM AUDIT PASS: all 65 theorems strictly in [propext, Classical.choice, Quot.sound].
-Proof LOC: 4,036 lines across 5 modules + 168 lines AxiomAudit.lean (4,204 total)
 Sorry count: 0
 native_decide count: 0
-THEOREM_MAP.json 1-to-1 match: 65/65 PASS
+THEOREM_MAP.json 1-to-1 declaration match: 65/65 PASS (9 auxiliary CLPWEntropyFrontier declarations renamed to explicit scalar/measure names)
 
-## 3. Standalone Python Numerical Verification & Negative Mutation Tests
+## 4. Standalone Python Numerical Benchmarks & Negative Tests
 Command 1: python3 -B -O verify.py --json-out verify_results.json
-Result 1: ALL 7 VERIFICATION SUITES PASSED (zero bare asserts, -O safe)
+Result 1: ALL 7 VERIFICATION SUITES PASSED (zero bare asserts, -O safe, zero __pycache__)
   1. Equilibrium Ordering & Frechet: rel_err=2.76e-15
   2. Lattice Rindler (L=64): H_eq/g_BKM=0.33042, M2(y)=8.29740
   3. Direct Fiber Taylor (4 clocks): max rem/(4/3 c^3 eps^3)=0.0198, max S_tau err=2.54e-15
   4. Correlated 3x3 Hessian & Commutant Invariance: err_ME=4.09e-09, H_Schur=0.30089 < H_MM=0.30436, inv_norm=0.0e+00
-  5. Minimum-BKM Lifting & 200 Entangled Trials: araki_rel_err=6.31e-08, min_200=0.97472 >= H_opt=0.97264 > g_BKM=0.95952
-  6. Intrinsic CLPW Entropy-Deficit Frontier: near_dS_slope_err=1.23e-05 (opt-lifting 0.926887, factorized 0.926872), Airy prod=7.57442, Gamma-3 (s0=1.5, T=16) T^2*Delta=0.1893, Airy-Gamma mixture (theta=0.02, L=60, s=1) fac=1.1933 / opt=0.6265
+  5. Optimal Recovery & 200 Entangled Trials: araki_rel_err=6.31e-08, min_200=0.97472 >= H_opt=0.97264 > g_BKM=0.95952
+  6. Intrinsic CLPW Entropy-Deficit Frontier: near_dS_slope_err=1.23e-05, Airy prod=7.57442, Gamma-3 T=16 T^2*Delta=0.1893
   7. Unbounded tanh & Unitary Sign: tanh_sym_err=4.75e-07, unitary_err=1.04e-09, sign_asym=-0.047947012
 
 Command 2: python3 -B -O test_verify_negative.py
 Result 2: ALL 17 NEGATIVE TESTS PASSED (17/17 injected faults rejected under -O with expected gate substrings)
 
-## 4. Integrity & Redaction Scan
+## 5. Integrity & Redaction Scan
 SHA256SUMS.txt: sha256sum -c PASS (24/24 OK)
-publish_redact scan (--fail-on-soft) & metadata/fingerprint audit: 0 hits CLEAN
+publish_redact scan (--fail-on-soft --json): soft_count=0, hard_count=0 CLEAN

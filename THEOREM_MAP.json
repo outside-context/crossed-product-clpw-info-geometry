@@ -1,52 +1,59 @@
 {
-  "bundle": "crossed-product-clpw-info-geometry-v4",
+  "bundle": "crossed-product-clpw-info-geometry-v5",
   "title": "Exact Spectral Transfer Kernels and an Intrinsic Entropy-Precision Frontier in Modular Crossed-Product Observer Algebras",
   "author": "Whetstone Math",
   "lean_package": "CLPWInfoGeom",
   "lean_toolchain": "leanprover/lean4:v4.36.0",
   "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
   "lean_theorem_count": 65,
+  "lean_scope_summary": "Auxiliary formalization only: Lean 4 machine-checks scalar, finite-sum, convexity, and Mathlib MeasureTheory.Measure Bochner-integral inequalities. All operator-algebraic crossed-product, Tomita-Takesaki, Araki perturbation, and unrestricted variational compactness proofs are established analytically in paper/main.tex.",
   "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
   "entries": [
     {
       "paper_ref": "Lemma 2.1",
       "label": "lem:lp_lq_transfer",
       "title": "Extended Lp-Lq Trace-Transfer and Polarized Spectral Identity",
-      "proof_status": "analytic_operator_algebra",
+      "proof_status": "analytic_only",
+      "lean_formalizes_full_theorem": false,
       "verify_suite": null,
-      "lean_declarations": []
+      "lean_auxiliary_declarations": []
     },
     {
       "paper_ref": "Lemma 2.2",
       "label": "lem:cutoff_recovery",
       "title": "Cutoff Recovery for Extended Relative Entropy",
-      "proof_status": "analytic_operator_algebra",
+      "proof_status": "analytic_only",
+      "lean_formalizes_full_theorem": false,
       "verify_suite": null,
-      "lean_declarations": []
+      "lean_auxiliary_declarations": []
     },
     {
       "paper_ref": "Proposition 2.3",
       "label": "prop:TD_complete",
       "title": "Completeness, Density, and Dual Operator L_D on (T_D, Q_D^{1/2})",
-      "proof_status": "analytic_operator_algebra",
+      "proof_status": "analytic_only",
+      "lean_formalizes_full_theorem": false,
       "verify_suite": null,
-      "lean_declarations": []
+      "lean_auxiliary_declarations": []
     },
     {
       "paper_ref": "Theorem 2.4",
       "label": "thm:nondom_limit",
       "title": "Weak-Liminf and Strong-BKM Second-Order Entropy Limit",
-      "proof_status": "analytic_operator_algebra",
+      "proof_status": "analytic_only",
+      "lean_formalizes_full_theorem": false,
       "verify_suite": "suite7_unbounded_tanh_and_unitary",
-      "lean_declarations": []
+      "lean_auxiliary_declarations": []
     },
     {
       "paper_ref": "Theorem 3.1",
       "label": "thm:factorized_hessian",
       "title": "Factorized Crossed-Product Hessian, Cubic Remainder, and Tracial Entropy Chain Rule",
-      "proof_status": "analytic_operator_algebra_with_lean_scalar_core",
+      "proof_status": "analytic_operator_algebra_with_auxiliary_lean_scalar_lemmas",
+      "lean_formalizes_full_theorem": false,
+      "lean_scope_note": "Lean checks only scalar mean inequalities, wExp algebra, and finite-sum harmonic concavity; the crossed-product Hessian, C^{2,1} remainder, and tracial chain rule are analytic.",
       "verify_suite": "suite1_equilibrium_ordering_and_frechet, suite3_direct_fiber_taylor_and_tracial",
-      "lean_declarations": [
+      "lean_auxiliary_declarations": [
         "CLPWInfoGeom.FiniteDichotomy.geomMean_lt_logMean",
         "CLPWInfoGeom.FiniteDichotomy.logMean_lt_arithMean",
         "CLPWInfoGeom.FiniteDichotomy.arithMean_lt_max",
@@ -59,9 +66,11 @@
       "paper_ref": "Proposition 3.2",
       "label": "prop:petz_and_deficit",
       "title": "Equilibrium Ordering, Exact Harmonic-Divergence Deficit, and Mean-Energy Floor",
-      "proof_status": "analytic_operator_algebra_with_lean_scalar_and_measure_core",
+      "proof_status": "analytic_operator_algebra_with_auxiliary_lean_scalar_and_measure_lemmas",
+      "lean_formalizes_full_theorem": false,
+      "lean_scope_note": "Lean checks pointwise kernel ordering, harmonic-deficit algebra, and Mathlib Measure Bochner-integral inequalities taking KMS symmetry and pointwise deficits as hypotheses; the operator-algebraic spectral origin of d mu_y and the TV/mean-energy integral derivation are analytic.",
       "verify_suite": "suite1_equilibrium_ordering_and_frechet, suite2_lattice_rindler_spectral, suite6_clpw_entropy_frontier",
-      "lean_declarations": [
+      "lean_auxiliary_declarations": [
         "CLPWInfoGeom.FiniteDichotomy.kernel_strict_hierarchy",
         "CLPWInfoGeom.FiniteDichotomy.kernel_hierarchy_le",
         "CLPWInfoGeom.FiniteDichotomy.ratio_eq_to_bkm_formula",
@@ -88,18 +97,21 @@
     {
       "paper_ref": "Remark 3.3",
       "label": "rem:dpi_interpretation",
-      "title": "Interpretation of H_{P_eq}(y) < g_SLD(y)",
+      "title": "Interpretation of H_{P_eq}(y) < g_SLD(y) and Distinction from Operational SLD Metrology",
       "proof_status": "remark",
+      "lean_formalizes_full_theorem": false,
       "verify_suite": null,
-      "lean_declarations": []
+      "lean_auxiliary_declarations": []
     },
     {
       "paper_ref": "Theorem 4.1",
       "label": "thm:correlated_3x3",
       "title": "Unitary L2-Implementation and Correlated 3x3 Block Hessian",
-      "proof_status": "analytic_operator_algebra_with_lean_scalar_core",
+      "proof_status": "analytic_operator_algebra_with_auxiliary_lean_scalar_lemmas",
+      "lean_formalizes_full_theorem": false,
+      "lean_scope_note": "Lean checks only the 2x2 Schur minimization and 3x3 decoupled quadratic form algebra; the unitary L2-implementation W and block Hessian evaluation are analytic.",
       "verify_suite": "suite4_correlated_3x3_and_cloaking",
-      "lean_declarations": [
+      "lean_auxiliary_declarations": [
         "CLPWInfoGeom.CorrelatedBridge.schur_complement_minimization",
         "CLPWInfoGeom.CorrelatedBridge.schur_complement_strict_lt_iff",
         "CLPWInfoGeom.CorrelatedBridge.block_3x3_clock_decoupling"
@@ -109,17 +121,20 @@
       "paper_ref": "Proposition 4.2",
       "label": "prop:commutant_cloaking",
       "title": "Kinematical-Marginal Indeterminacy via Commutant Unitaries",
-      "proof_status": "analytic_operator_algebra",
-      "verify_suite": "suite4_correlated_3x3_and_cloaking",
-      "lean_declarations": []
+      "proof_status": "analytic_only",
+      "lean_formalizes_full_theorem": false,
+      "verify_suite": null,
+      "lean_auxiliary_declarations": []
     },
     {
       "paper_ref": "Theorem 4.3",
       "label": "thm:optimal_recovery",
       "title": "Araki-Gibbs Dual Kernel and Exact Minimum-BKM Tangent Lifting",
-      "proof_status": "analytic_operator_algebra_with_lean_scalar_and_measure_core",
+      "proof_status": "analytic_operator_algebra_with_auxiliary_lean_scalar_and_measure_lemmas",
+      "lean_formalizes_full_theorem": false,
+      "lean_scope_note": "Lean checks the Chernoff-Young rpow sandwich, equilibrium kernel chain, pointwise bandwidth inequality, and Bochner-integral Jensen/minimax algebra; Araki-Gibbs analyticity, polarized transfer, Riesz duality, and tangent-level attainment are analytic.",
       "verify_suite": "suite5_optimal_recovery_and_bandwidth",
-      "lean_declarations": [
+      "lean_auxiliary_declarations": [
         "CLPWInfoGeom.CorrelatedBridge.young_chernoff_lower_bound",
         "CLPWInfoGeom.CorrelatedBridge.young_chernoff_upper_bound",
         "CLPWInfoGeom.CorrelatedBridge.K_eq_opt_ordering_chain",
@@ -135,25 +150,28 @@
       "label": "rem:factorized_infeasible",
       "title": "Infeasibility of Factorized Tangents for the Dressed-Response Constraint",
       "proof_status": "remark",
+      "lean_formalizes_full_theorem": false,
       "verify_suite": "suite5_optimal_recovery_and_bandwidth",
-      "lean_declarations": []
+      "lean_auxiliary_declarations": []
     },
     {
       "paper_ref": "Theorem 5.1",
       "label": "thm:clpw_pythagorean_pinning",
       "title": "Pythagorean Decomposition, Lambert Energy Ceiling, and Near-Empty-de Sitter Ceiling",
-      "proof_status": "analytic_with_lean_measure_and_scalar_core",
+      "proof_status": "analytic_with_auxiliary_lean_scalar_and_measure_lemmas",
+      "lean_formalizes_full_theorem": false,
+      "lean_scope_note": "Lean checks Lebesgue-integral automatic finite mean, KL-vs-phi Pythagorean bound, elementary E_*(Delta) bound, binary Pinsker, and logarithmic-mean tail pinning; the tracial CLPW identification and sharp two-step first-order slope expansion are analytic.",
       "verify_suite": "suite6_clpw_entropy_frontier",
-      "lean_declarations": [
+      "lean_auxiliary_declarations": [
         "CLPWInfoGeom.CLPWFrontier.kl_gibbs_nonneg",
         "CLPWInfoGeom.CLPWFrontier.phi_nonneg_and_strictMonoOn",
-        "CLPWInfoGeom.CLPWFrontier.clpw_auto_finite_energy_and_linear_bound",
-        "CLPWInfoGeom.CLPWFrontier.clpw_deficit_ge_phi_mean",
+        "CLPWInfoGeom.CLPWFrontier.kl_gibbs_auto_finite_mean_bound",
+        "CLPWInfoGeom.CLPWFrontier.kl_gibbs_ge_phi_mean",
         "CLPWInfoGeom.CLPWFrontier.elem_lambert_energy_ceiling",
         "CLPWInfoGeom.CLPWFrontier.binary_kl_pinsker",
-        "CLPWInfoGeom.CLPWFrontier.clpw_tail_pinning_scalar",
-        "CLPWInfoGeom.CLPWFrontier.clpw_tail_pinning_measure",
-        "CLPWInfoGeom.CLPWFrontier.clpw_near_ds_pinsker_pinning"
+        "CLPWInfoGeom.CLPWFrontier.logMean_tail_pinning_scalar",
+        "CLPWInfoGeom.CLPWFrontier.logMean_tail_pinning_measure",
+        "CLPWInfoGeom.CLPWFrontier.pinsker_tail_pinning_scalar"
       ]
     },
     {
@@ -161,20 +179,23 @@
       "label": "rem:mixed_zero_deficit",
       "title": "Mixed-Clock Dephasing at Zero Tracial Entropy Deficit",
       "proof_status": "remark",
+      "lean_formalizes_full_theorem": false,
       "verify_suite": null,
-      "lean_declarations": []
+      "lean_auxiliary_declarations": []
     },
     {
       "paper_ref": "Theorem 5.3",
       "label": "thm:clpw_frontier",
       "title": "Intrinsic CLPW Entropy-Precision Frontier Bounds",
-      "proof_status": "analytic_with_lean_measure_and_scalar_core",
+      "proof_status": "analytic_with_auxiliary_lean_scalar_and_measure_lemmas",
+      "lean_formalizes_full_theorem": false,
+      "lean_scope_note": "Lean checks scalar/measure composition of phi(E_C) <= Delta with inverse-square departure hypotheses, the scalar constructive log-shift envelope, and the Gamma-3 kernel ratio inequality; the Gamma-3 digamma entropy calculation and operator-algebraic kernel bounds are analytic.",
       "verify_suite": "suite6_clpw_entropy_frontier",
-      "lean_declarations": [
-        "CLPWInfoGeom.CLPWFrontier.clpw_frontier_fixed_budget",
-        "CLPWInfoGeom.CLPWFrontier.clpw_frontier_target_precision_log_shift",
-        "CLPWInfoGeom.CLPWFrontier.clpw_measure_frontier_integrated",
-        "CLPWInfoGeom.CLPWFrontier.clpw_constructive_log_shift_upper",
+      "lean_auxiliary_declarations": [
+        "CLPWInfoGeom.CLPWFrontier.scalar_frontier_fixed_budget_ineq",
+        "CLPWInfoGeom.CLPWFrontier.scalar_frontier_target_log_shift_ineq",
+        "CLPWInfoGeom.CLPWFrontier.measure_frontier_integrated_ineq",
+        "CLPWInfoGeom.CLPWFrontier.scalar_constructive_log_shift_upper",
         "CLPWInfoGeom.CorrelatedBridge.gamma3_unconditional_ratio_bound"
       ]
     },
@@ -182,25 +203,29 @@
       "paper_ref": "Proposition 5.4",
       "label": "prop:airy_optimizer",
       "title": "Smooth Fixed-Shape Dilation Optimizer: Dirichlet Airy Ground State",
-      "proof_status": "analytic_pratt_dct_and_schrodinger_virial",
+      "proof_status": "analytic_only",
+      "lean_formalizes_full_theorem": false,
       "verify_suite": "suite6_clpw_entropy_frontier",
-      "lean_declarations": []
+      "lean_auxiliary_declarations": []
     },
     {
       "paper_ref": "Corollary 5.5",
       "label": "cor:integrated_vs_pointwise",
       "title": "Integrated Factorized Asymptotics vs. Pointwise-to-Integrated Lifting Obstruction",
-      "proof_status": "analytic_dct_and_compact_support_counterexample",
+      "proof_status": "analytic_only",
+      "lean_formalizes_full_theorem": false,
       "verify_suite": "suite6_clpw_entropy_frontier",
-      "lean_declarations": []
+      "lean_auxiliary_declarations": []
     },
     {
       "paper_ref": "Theorem 5.6",
       "label": "thm:sharp_unrestricted_airy",
       "title": "Unrestricted Sharp High-Precision Leading Asymptotics",
-      "proof_status": "analytic_prokhorov_mollifier_fatou_and_mixture_with_lean_convexity_core",
+      "proof_status": "analytic_variational_with_auxiliary_lean_convexity_lemmas",
+      "lean_formalizes_full_theorem": false,
+      "lean_scope_note": "Lean checks only the four pointwise joint-convexity lemmas and the scalar Airy-Gamma-3 tail majorant; Prokhorov compactness, one-sided mollification, Fatou limits, Dirichlet Airy virial evaluation, and KMS-folded DCT are analytic.",
       "verify_suite": "suite6_clpw_entropy_frontier",
-      "lean_declarations": [
+      "lean_auxiliary_declarations": [
         "CLPWInfoGeom.CLPWFrontier.fisher_density_jointly_convex",
         "CLPWInfoGeom.CLPWFrontier.harmonic_divergence_jointly_convex",
         "CLPWInfoGeom.CLPWFrontier.hellinger_sq_jointly_convex",
@@ -213,16 +238,19 @@
       "label": "rem:4d_diamond",
       "title": "External Horizon-Entropy Balance and Quantum-Clock Scaling Literature",
       "proof_status": "remark",
+      "lean_formalizes_full_theorem": false,
       "verify_suite": "suite6_clpw_entropy_frontier",
-      "lean_declarations": []
+      "lean_auxiliary_declarations": []
     },
     {
       "paper_ref": "Theorem 6.1",
       "label": "thm:unbounded_completion",
       "title": "Affiliated Unbounded Observables, Inside-H Completion, and Exact tanh Limit",
-      "proof_status": "analytic_operator_algebra_with_lean_scalar_and_measure_core",
+      "proof_status": "analytic_operator_algebra_with_auxiliary_lean_scalar_and_measure_lemmas",
+      "lean_formalizes_full_theorem": false,
+      "lean_scope_note": "Lean checks BKM moment integrability, Borel-measure contraction, tanh bounds, and the scalar Hessian limit sandwich; closed Tomita S_omega, the inside-H completion, and strong T_D convergence are analytic.",
       "verify_suite": "suite7_unbounded_tanh_and_unitary",
-      "lean_declarations": [
+      "lean_auxiliary_declarations": [
         "CLPWInfoGeom.CorrelatedBridge.abs_pow_mul_K_BKM_le",
         "CLPWInfoGeom.CorrelatedBridge.bkm_moment_integrable_of_kms",
         "CLPWInfoGeom.CorrelatedBridge.bkm_closure_contraction",
@@ -236,9 +264,11 @@
       "paper_ref": "Theorem 6.2",
       "label": "thm:unitary_obstruction",
       "title": "Unitary Modular Tangents and the Block-Triple Strictness Obstruction",
-      "proof_status": "analytic_operator_algebra_with_lean_scalar_core",
+      "proof_status": "analytic_operator_algebra_with_auxiliary_lean_scalar_identity",
+      "lean_formalizes_full_theorem": false,
+      "lean_scope_note": "Lean checks only the scalar identity 4 sinh^2(s/2) K_BKM(s) = s(1 - e^{-s}); modular Gaussian smoothing and the block-triple DPI counterexample are analytic.",
       "verify_suite": "suite7_unbounded_tanh_and_unitary",
-      "lean_declarations": [
+      "lean_auxiliary_declarations": [
         "CLPWInfoGeom.CorrelatedBridge.unitary_bkm_kernel_identity"
       ]
     }

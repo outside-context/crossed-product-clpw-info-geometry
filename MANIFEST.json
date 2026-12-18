@@ -1,10 +1,11 @@
 {
-  "bundle_name": "crossed-product-clpw-info-geometry-v4",
-  "version": "2.3.0",
+  "bundle_name": "crossed-product-clpw-info-geometry-v5",
+  "version": "2.4.0",
   "date": "2026-12",
   "title": "Exact Spectral Transfer Kernels and an Intrinsic Entropy-Precision Frontier in Modular Crossed-Product Observer Algebras",
   "author": "Whetstone Math",
   "contact": "whetstone@outside-context.dev",
+  "ai_assistance": "Primarily generated and revised via an AI-assisted mathematical research workflow under human direction; independent line-by-line human verification of all operator-algebraic steps has not been performed.",
   "manuscript": {
     "tex": "paper/main.tex",
     "pdf": "paper/main.pdf",
@@ -19,6 +20,7 @@
     ]
   },
   "formal_verification": {
+    "role": "auxiliary_scalar_and_measure_inequalities_only",
     "package": "CLPWInfoGeom",
     "toolchain": "leanprover/lean4:v4.36.0",
     "mathlib_rev": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
@@ -34,7 +36,7 @@
     "sorry_count": 0,
     "native_decide_count": 0,
     "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
-    "scope": "Scalar, finite-sum, and Mathlib MeasureTheory.Measure Bochner-integral inequalities; operator-algebraic theorems are proved analytically in paper/main.tex."
+    "scope": "Auxiliary formalization of scalar, finite-sum, convexity, and Mathlib MeasureTheory.Measure Bochner-integral inequalities only. Operator-algebraic crossed-product, Tomita-Takesaki, Araki perturbation, BKM Hilbert completion, and unrestricted variational compactness proofs are established analytically in paper/main.tex."
   },
   "numerical_verification": {
     "script": "verify.py",
